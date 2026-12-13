@@ -1,0 +1,33 @@
+name: Contrôle du site
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  controle-demo:
+    name: Type-check, build démo et contrôle de dist/
+    runs-on: ubuntu-latest
+    env:
+      # Valeurs factices : aucun secret GitHub, jamais la vraie clé Web3Forms.
+      PUBLIC_SITE_MODE: demo
+      PUBLIC_SITE_URL: https://exemple.invalid
+      PUBLIC_WEB3FORMS_ACCESS_KEY: cle-factice-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run controle
+
+  # POUR UN SITE CLIENT : ajouter un second job identique avec
+  # PUBLIC_SITE_MODE=production (vraie URL publique, clé factice toujours).
+  # Il échouera tant que les mentions légales « [À compléter » ne sont pas
+  # remplies : c'est voulu, c'est le garde-fou avant mise en ligne.

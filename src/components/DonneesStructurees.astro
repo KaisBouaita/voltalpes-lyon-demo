@@ -1,0 +1,75 @@
+---
+/**
+ * Données structurées schema.org (JSON-LD) : LocalBusiness ou sous-type (`schema.type` de site.json).
+ * Tout vient de site.json ; une propriété dont la donnée manque est omise (jamais de valeur inventée).
+ * Volontairement sans aggregateRating : les avis sont fictifs
+ * (et Google ignore les avis publiés par l'entreprise elle-même).
+ */
+import { remplir } from '../lib/jetons';
+import site, { villePrincipale, horairesAffiches, urgencePubliee } from '../lib/site';
+
+const { entreprise, coordonnees, zones } = site;
+const url = new URL('/', Astro.site).href;
+
+// Urgence : publiée seulement si le client la propose, sur ses plages réelles (rien de présumé)
+const horairesUrgence = (urgencePubliee?.plages ?? []).map((p) => ({
+	'@type': 'OpeningHoursSpecification',
+	dayOfWeek: p.joursSchema,
+	opens: p.ouverture,
+	closes: p.fermeture,
+}));
+
+const donnees = {
+	'@context': 'https://schema.org',
+	'@type': site.schema?.type ?? 'LocalBusiness',
+	'@id': `${url}#entreprise`,
+	name: entreprise.nom,
+	description: remplir(entreprise.descriptionCourte),
+	slogan: entreprise.slogan,
+	url,
+	telephone: coordonnees.telephoneLien,
+	email: coordonnees.email,
+	...(entreprise.anneeCreation !== undefined && { foundingDate: String(entreprise.anneeCreation) }),
+	...(entreprise.fondateur?.nom && { founder: { '@type': 'Person', name: entreprise.fondateur.nom } }),
+	...(entreprise.effectif !== undefined && {
+		numberOfEmployees: { '@type': 'QuantitativeValue', value: entreprise.effectif },
+	}),
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: coordonnees.adresse.rue,
+		postalCode: coordonnees.adresse.codePostal,
+		addressLocality: coordonnees.adresse.ville,
+		addressRegion: coordonnees.adresse.region,
+		addressCountry: coordonnees.adresse.pays,
+	},
+	geo: {
+		'@type': 'GeoCoordinates',
+		latitude: coordonnees.geo.latitude,
+		longitude: coordonnees.geo.longitude,
+	},
+	openingHoursSpecification: horairesAffiches
+		.filter((h) => h.joursSchema && h.ouverture && h.fermeture)
+		.map((h) => ({
+			'@type': 'OpeningHoursSpecification',
+			dayOfWeek: h.joursSchema,
+			opens: h.ouverture,
+			closes: h.fermeture,
+		})),
+	areaServed: [villePrincipale, ...zones.communes].map((name) => ({ '@type': 'City', name })),
+	...(urgencePubliee && {
+		contactPoint: {
+			'@type': 'ContactPoint',
+			contactType: 'emergency',
+			telephone: urgencePubliee.telephoneLien,
+			availableLanguage: 'fr',
+			// Une plage : objet seul ; plusieurs : liste
+			hoursAvailable: horairesUrgence.length === 1 ? horairesUrgence[0] : horairesUrgence,
+		},
+	}),
+};
+
+// Échappe « < » pour qu'aucun texte ne puisse fermer la balise <script>
+const json = JSON.stringify(donnees).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

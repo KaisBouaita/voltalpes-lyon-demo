@@ -1,0 +1,107 @@
+---
+import site, { nomAffiche, urgencePubliee } from '../lib/site';
+
+import { navigation } from '../lib/navigation';
+
+const { ui, coordonnees } = site;
+const courant = Astro.url.pathname.replace(/\/$/, '') || '/';
+const estActif = (href: string) => href === courant;
+---
+
+<header class="sticky top-0 z-40">
+	<!-- Bandeau urgence -->
+	{urgencePubliee && (
+		<div class="fond-nuit text-sm">
+			<div class="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 sm:justify-end">
+				<span class="hidden sm:inline">{ui.bandeauUrgence}</span>
+				<span class="sm:hidden">{ui.bandeauUrgenceCourt}</span>
+				<a href={`tel:${urgencePubliee.telephoneLien}`} class="font-semibold whitespace-nowrap underline-offset-4 hover:underline">
+					{urgencePubliee.telephone}
+				</a>
+			</div>
+		</div>
+	)}
+
+	<div class="border-b border-bordure bg-fond backdrop-blur">
+		<div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-4 min-[360px]:px-4 sm:gap-6">
+			<!-- Logo -->
+			<a href="/" class="group flex flex-col leading-none" aria-label={`${site.entreprise.nom} — accueil`}>
+				<span class="font-titre text-lg font-fort min-[360px]:text-xl sm:text-2xl text-nuit">{nomAffiche.ligne1}</span>
+				{nomAffiche.ligne2 && (
+					<span class="text-sm font-medium text-lien sm:tracking-[0.2em] uppercase">{nomAffiche.ligne2}</span>
+				)}
+			</a>
+
+			<!-- Navigation desktop -->
+			<nav aria-label={ui.navPrincipale} class="hidden lg:block">
+				<ul class="flex items-center gap-6 text-sm font-medium">
+					{navigation.map((item) => (
+						<li>
+							<a
+								href={item.href}
+								aria-current={estActif(item.href) ? 'page' : undefined}
+								class:list={[
+									'border-b-2 py-1 transition-colors hover:text-nuit',
+									estActif(item.href) ? 'border-nuit text-nuit' : 'border-transparent text-texte',
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<!-- Actions -->
+			<div class="flex items-center gap-2 sm:gap-3">
+				<a
+					href={`tel:${coordonnees.telephoneLien}`}
+					class="hidden font-semibold text-nuit hover:text-lien sm:inline"
+				>
+					{coordonnees.telephone}
+				</a>
+				<a
+					href={ui.ctaDevisHref}
+					class="rounded-bouton bg-appel px-2.5 py-2.5 text-sm whitespace-nowrap min-[360px]:px-3 sm:px-5 font-semibold text-appel-texte transition-colors hover:bg-appel-survol"
+				>
+					{ui.ctaDevis}
+				</a>
+
+				<!-- Menu mobile sans JavaScript -->
+				<details class="group relative lg:hidden">
+					<summary
+						class="flex cursor-pointer list-none items-center rounded-bouton border border-bordure-champ px-2.5 py-2.5 min-[360px]:px-3 text-sm font-semibold text-nuit [&::-webkit-details-marker]:hidden"
+					>
+						{ui.menu}
+					</summary>
+					<nav
+						aria-label={ui.navPrincipale}
+						class="absolute right-0 mt-3 w-64 rounded-bouton border border-bordure bg-fond p-2"
+					>
+						<ul>
+							{navigation.map((item) => (
+								<li>
+									<a
+										href={item.href}
+										aria-current={estActif(item.href) ? 'page' : undefined}
+										class:list={[
+											'block rounded-bouton px-4 py-3 hover:bg-surface',
+											estActif(item.href) ? 'bg-surface font-semibold text-nuit' : 'text-nuit',
+										]}
+									>
+										{item.label}
+									</a>
+								</li>
+							))}
+							<li class="mt-2 border-t border-bordure pt-2">
+								<a href={`tel:${coordonnees.telephoneLien}`} class="block rounded-bouton px-4 py-3 font-semibold text-lien hover:bg-surface hover:text-nuit">
+									{ui.ctaAppeler} : {coordonnees.telephone}
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</details>
+			</div>
+		</div>
+	</div>
+</header>

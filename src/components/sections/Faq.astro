@@ -1,0 +1,34 @@
+---
+import Icone from '../Icone.astro';
+import { filtrerParDependance } from '../../lib/site';
+
+interface Props {
+	titre: string;
+	questions: { question: string; reponse: string; dependDe?: string[] }[];
+}
+
+const { titre, questions } = Astro.props;
+
+// Les questions dont la donnée n'est pas publiée disparaissent ; sans question, la section disparaît aussi
+const visibles = filtrerParDependance(questions);
+---
+
+{visibles.length > 0 && (
+<section aria-labelledby="faq-titre" class="bg-surface py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+		<h2 id="faq-titre" class="text-2xl sm:text-3xl lg:sticky lg:top-36 lg:self-start">{titre}</h2>
+
+		<div class="mt-6 divide-y divide-bordure border-y border-bordure lg:mt-0">
+			{visibles.map((q) => (
+				<details class="group">
+					<summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold text-nuit [&::-webkit-details-marker]:hidden">
+						{q.question}
+						<Icone nom="chevron-down" class="size-5 shrink-0 text-lien transition-transform group-open:rotate-180" />
+					</summary>
+					<p class="max-w-2xl pb-4 leading-relaxed">{q.reponse}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+)}

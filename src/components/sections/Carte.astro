@@ -1,0 +1,86 @@
+---
+/**
+ * Plan d'accès sans cookie ni script tiers : une image statique auto-hébergée
+ * (tuiles OpenStreetMap assemblées une fois, public/images/carte/plan-acces.webp)
+ * et un repère positionné à partir des coordonnées GPS de site.json.
+ *
+ * Image absente de public/ : tout le bloc est masqué (démo comprise).
+ *
+ * Pour changer d'adresse : régénérer l'image à partir des tuiles
+ * zoom/x/y (coin haut-gauche) × colonnes/lignes déclarées dans pages.contact.carte.tuiles.
+ */
+import { donnees as site } from '../../lib/site';
+import Icone from '../Icone.astro';
+import { photoDisponible } from '../../lib/photo';
+
+const t = site.pages.contact.carte;
+const { latitude, longitude } = site.coordonnees.geo;
+const { zoom, x, y, colonnes, lignes } = t.tuiles;
+
+// Projection Web Mercator → coordonnées de tuile (fractionnaires), puis position en % dans l'image
+const n = 2 ** zoom;
+const tuileX = ((longitude + 180) / 360) * n;
+const rad = (latitude * Math.PI) / 180;
+const tuileY = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+const gauche = (((tuileX - x) / colonnes) * 100).toFixed(2);
+const haut = (((tuileY - y) / lignes) * 100).toFixed(2);
+
+/** Sans fichier image dans public/ (démo comprise), le bloc est masqué : pas de plan, pas de repère trompeur */
+const afficher = photoDisponible(t.image);
+
+const lienOsm = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+---
+
+{afficher && (
+<section aria-labelledby="carte-titre" class="bg-surface py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4">
+		<h2 id="carte-titre" class="text-2xl sm:text-3xl">{t.titre}</h2>
+		<p class="mt-2 flex items-start gap-2 leading-relaxed">
+			<Icone nom="map-pin" class="mt-0.5 size-5 shrink-0 text-lien" />
+			{t.acces}
+		</p>
+
+		<figure class="mt-5">
+			<!--
+				object-position = position du repère : quel que soit le recadrage (object-cover),
+				le repère reste alors au même pourcentage du cadre que dans l'image.
+			-->
+			<div
+				class="relative aspect-[4/3] overflow-hidden rounded-carte border border-bordure sm:aspect-[16/9] lg:aspect-[5/2]"
+				style={`--gauche: ${gauche}%; --haut: ${haut}%`}
+			>
+				<img
+					src={t.image}
+					alt={t.description}
+					width={colonnes * 256}
+					height={lignes * 256}
+					loading="lazy"
+					decoding="async"
+					class="absolute inset-0 size-full object-cover object-[var(--gauche)_var(--haut)]"
+				/>
+				<span
+					aria-hidden="true"
+					class="absolute top-(--haut) left-(--gauche) -translate-x-1/2 -translate-y-full text-nuit drop-shadow-md"
+				>
+					<span class="flex size-12 items-center justify-center rounded-bouton bg-fond ring-2 ring-nuit">
+						<Icone nom="map-pin" class="size-7" />
+					</span>
+				</span>
+			</div>
+			<figcaption class="mt-3 flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+				<a href={t.attributionHref} class="text-texte underline underline-offset-4 hover:text-nuit">{t.attribution}</a>
+				<a
+					href={lienOsm}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-11 items-center gap-1.5 font-semibold text-lien underline underline-offset-4 hover:text-nuit"
+				>
+					{t.lienCarte}
+					<span class="sr-only">{t.lienCarteAide}</span>
+					<Icone nom="arrow-right" class="size-4" />
+				</a>
+			</figcaption>
+		</figure>
+	</div>
+</section>
+)}

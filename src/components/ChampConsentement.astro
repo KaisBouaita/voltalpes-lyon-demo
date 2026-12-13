@@ -1,0 +1,46 @@
+---
+/**
+ * Case de consentement obligatoire (RGPD) avec message d'erreur et lien vers la politique de confidentialité.
+ * `nomEnvoi` : nom du champ tel qu'il apparaît dans l'e-mail Web3Forms.
+ */
+interface Props {
+	texte: string;
+	nomEnvoi: string;
+	erreur: string;
+	lienLabel: string;
+	lienHref: string;
+	id?: string;
+	class?: string;
+}
+
+const { texte, nomEnvoi, erreur, lienLabel, lienHref, id = 'consentement', class: classe } = Astro.props;
+---
+
+<div class={classe}>
+	<div class="grid grid-cols-[auto_1fr] gap-x-3">
+		<input
+			id={id}
+			name={nomEnvoi}
+			type="checkbox"
+			value={texte}
+			required
+			aria-describedby={`${id}-erreur`}
+			class="peer mt-0.5 size-6 cursor-pointer accent-lien"
+		/>
+		<label for={id} class="cursor-pointer leading-relaxed">
+			{texte} <span aria-hidden="true" class="font-semibold text-erreur">*</span>
+		</label>
+		<p
+			id={`${id}-erreur`}
+			class="col-start-2 mt-2 hidden items-start gap-1.5 text-sm font-medium text-erreur peer-user-invalid:flex"
+		>
+			<span aria-hidden="true" class="font-bold">!</span>
+			{erreur}
+		</p>
+	</div>
+	<p class="mt-3 pl-9 text-sm">
+		<a href={lienHref} class="font-medium text-lien underline underline-offset-4 hover:text-nuit">
+			{lienLabel}
+		</a>
+	</p>
+</div>

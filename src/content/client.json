@@ -1,0 +1,866 @@
+{
+  "_avertissement": "Contenu entièrement fictif (démonstration d'un site d'électricien). Avis, chiffres et certifications à remplacer par des données réelles et vérifiables avant toute utilisation pour un vrai client.",
+  "entreprise": {
+    "nom": "VoltAlpes Lyon",
+    "nomAffiche": {
+      "ligne1": "VoltAlpes",
+      "ligne2": "Lyon"
+    },
+    "slogan": "Électricité, bornes de recharge et domotique à Lyon",
+    "accroche": "Des installations sûres, conformes et bien pensées, de la Croix-Rousse à Gerland.",
+    "descriptionCourte": "Artisan électricien à Lyon depuis {anneeCreation} : tableaux électriques, mise aux normes, dépannage, bornes de recharge et domotique.",
+    "descriptionLongue": "Fondée en {anneeCreation} par Marc Exemple, électricien formé en apprentissage, VoltAlpes Lyon (entreprise fictive) accompagne particuliers, copropriétés et commerces dans tous leurs projets électriques. Notre équipe de huit techniciens intervient sur Lyon et sa métropole avec la même exigence : un diagnostic honnête, un devis clair, un chantier propre et une installation conforme à la norme NF C 15-100. Nous privilégions des équipements de marques reconnues et des solutions économes en énergie.",
+    "anneeCreation": 2014,
+    "fondateur": {
+      "nom": "Marc Exemple",
+      "role": "Fondateur et gérant",
+      "citation": "Une bonne installation électrique, c'est celle dont on oublie l'existence."
+    },
+    "effectif": 8,
+    "valeurs": [
+      {
+        "titre": "Sécurité",
+        "texte": "Des installations conformes, testées et documentées.",
+        "icone": "shield"
+      },
+      {
+        "titre": "Transparence",
+        "texte": "Un devis détaillé, un prix annoncé qui ne bouge pas.",
+        "icone": "document"
+      },
+      {
+        "titre": "Proximité",
+        "texte": "Une équipe lyonnaise, joignable et réactive.",
+        "icone": "map-pin"
+      }
+    ],
+    "certifications": [
+      {
+        "nom": "Qualification électricité (exemple)",
+        "description": "Certification fictive pour la démonstration",
+        "numero": "EXEMPLE-0101",
+        "dateFin": "2030-12-31"
+      },
+      {
+        "nom": "Habilitation bornes de recharge (exemple)",
+        "description": "Certification fictive pour la démonstration",
+        "numero": "EXEMPLE-0102",
+        "dateFin": "2030-12-31"
+      }
+    ],
+    "assurances": "Garantie décennale et responsabilité civile professionnelle",
+    "siret": "000 000 000 00000",
+    "formeJuridique": "SARL au capital de 30 000 €"
+  },
+  "coordonnees": {
+    "adresse": {
+      "rue": "12 rue de l'Exemple",
+      "codePostal": "69003",
+      "ville": "Lyon",
+      "region": "Auvergne-Rhône-Alpes",
+      "pays": "FR"
+    },
+    "geo": {
+      "latitude": 45.7603,
+      "longitude": 4.859
+    },
+    "telephone": "04 65 71 33 08",
+    "telephoneLien": "+33465713308",
+    "urgence": "06 39 98 70 21",
+    "urgenceLien": "+33639987021",
+    "email": "contact@voltalpes-lyon.example",
+    "emailDevis": "devis@voltalpes-lyon.example",
+    "horaires": [
+      {
+        "jours": "Lundi – Vendredi",
+        "heures": "8h00 – 18h00",
+        "joursSchema": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "ouverture": "08:00",
+        "fermeture": "18:00"
+      },
+      {
+        "jours": "Samedi",
+        "heures": "9h00 – 12h00",
+        "joursSchema": [
+          "Saturday"
+        ],
+        "ouverture": "09:00",
+        "fermeture": "12:00"
+      },
+      {
+        "jours": "Dimanche",
+        "heures": "Urgences uniquement",
+        "urgenceSeule": true
+      }
+    ],
+    "urgenceTexte": "Dépannage électrique urgent 7j/7, intervention en moins de 2 heures sur Lyon.",
+    "reseaux": [
+      {
+        "nom": "Facebook",
+        "url": "#"
+      },
+      {
+        "nom": "Instagram",
+        "url": "#"
+      },
+      {
+        "nom": "LinkedIn",
+        "url": "#"
+      }
+    ]
+  },
+  "urgence": {
+    "active": true,
+    "telephone": "06 39 98 70 21",
+    "telephoneLien": "+33639987021",
+    "plages": [
+      {
+        "joursSchema": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "ouverture": "07:00",
+        "fermeture": "22:00"
+      }
+    ]
+  },
+  "zone": {
+    "villePrincipale": "Lyon"
+  },
+  "zones": {
+    "intro": "Nous intervenons dans tout Lyon et dans un rayon de 30 km.",
+    "marseille": [
+      "1er",
+      "2e",
+      "3e",
+      "4e",
+      "5e",
+      "6e",
+      "7e",
+      "8e",
+      "9e"
+    ],
+    "communes": [
+      "Villeurbanne",
+      "Caluire-et-Cuire",
+      "Bron",
+      "Vénissieux",
+      "Écully",
+      "Tassin-la-Demi-Lune",
+      "Oullins",
+      "Décines-Charpieu",
+      "Saint-Priest",
+      "Meyzieu"
+    ],
+    "delais": {
+      "urgence": "Moins de 2 h sur Lyon",
+      "devis": "Visite sous 48 h, devis sous 72 h"
+    }
+  },
+  "chiffres": [
+    {
+      "calcul": "anciennete",
+      "unite": "ans",
+      "libelle": "d'existence"
+    },
+    {
+      "valeur": "1 850",
+      "unite": "",
+      "libelle": "chantiers réalisés (exemple)"
+    },
+    {
+      "valeur": "4,7",
+      "unite": "/5",
+      "libelle": "note moyenne (exemple)"
+    },
+    {
+      "valeur": "94",
+      "unite": "%",
+      "libelle": "de clients qui nous recommandent (exemple)"
+    }
+  ],
+  "realisations": [
+    {
+      "titre": "Remplacement de tableau dans un appartement haussmannien",
+      "quartier": "Les Brotteaux (6e)",
+      "categorie": "electricite",
+      "description": "Tableau neuf avec différentiels, repérage complet des circuits.",
+      "duree": "1 journée",
+      "image": "/images/realisations/tableau-brotteaux.jpg",
+      "alt": "Tableau électrique neuf avec disjoncteurs repérés"
+    },
+    {
+      "titre": "Mise aux normes d'une maison des années 70",
+      "quartier": "Caluire-et-Cuire",
+      "categorie": "electricite",
+      "description": "Mise à la terre, remplacement des prises et sécurisation de la salle de bains.",
+      "duree": "1 semaine",
+      "image": "/images/realisations/normes-caluire.jpg",
+      "alt": "Prises et tableau remis aux normes dans une entrée"
+    },
+    {
+      "titre": "Dépannage après court-circuit",
+      "quartier": "La Guillotière (7e)",
+      "categorie": "electricite",
+      "description": "Recherche de panne sur circuit encastré et réparation ciblée.",
+      "duree": "1 journée",
+      "image": "/images/realisations/depannage-guillotiere.jpg",
+      "alt": "Circuit électrique testé avec un multimètre à pince"
+    },
+    {
+      "titre": "Borne de recharge en copropriété",
+      "quartier": "Vaise (9e)",
+      "categorie": "bornes",
+      "description": "Borne de 7 kW sur parking collectif, ligne dédiée et comptage.",
+      "duree": "2 jours",
+      "image": "/images/realisations/borne-vaise.jpg",
+      "alt": "Câble de recharge branché sur une voiture électrique"
+    },
+    {
+      "titre": "Borne de recharge pour une villa",
+      "quartier": "Écully",
+      "categorie": "bornes",
+      "description": "Borne murale 11 kW avec protection dédiée et pilotage horaire.",
+      "duree": "1 journée",
+      "image": "/images/realisations/borne-ecully.jpg",
+      "alt": "Borne de recharge murale fixée dans un garage"
+    },
+    {
+      "titre": "Domotique pour un appartement rénové",
+      "quartier": "Confluence (2e)",
+      "categorie": "domotique",
+      "description": "Volets, éclairage et température pilotés depuis une seule application.",
+      "duree": "3 jours",
+      "image": "/images/realisations/domotique-confluence.jpg",
+      "alt": "Interrupteurs et prises d'un salon rénové"
+    }
+  ],
+  "avis": [
+    {
+      "auteur": "Avis fictif A. (exemple)",
+      "quartier": "Lyon 3e",
+      "note": 5,
+      "date": "2026-10",
+      "service": "Tableau électrique",
+      "famille": "plomberie",
+      "texte": "Texte d'exemple : équipe ponctuelle, chantier propre et installation clairement expliquée."
+    },
+    {
+      "auteur": "Avis fictif B. (exemple)",
+      "quartier": "Villeurbanne",
+      "note": 5,
+      "date": "2026-09",
+      "service": "Borne de recharge",
+      "famille": "chauffageClimatisation",
+      "texte": "Texte d'exemple : installation rapide, démarches de copropriété bien gérées."
+    },
+    {
+      "auteur": "Avis fictif C. (exemple)",
+      "quartier": "Lyon 7e",
+      "note": 5,
+      "date": "2026-08",
+      "service": "Dépannage",
+      "famille": "plomberie",
+      "texte": "Texte d'exemple : panne un soir de semaine, technicien sur place rapidement."
+    },
+    {
+      "auteur": "Avis fictif D. (exemple)",
+      "quartier": "Écully",
+      "note": 4,
+      "date": "2026-07",
+      "service": "Domotique",
+      "famille": "chauffageClimatisation",
+      "texte": "Texte d'exemple : installation soignée, petit décalage de planning mais bien prévenu."
+    },
+    {
+      "auteur": "Avis fictif E. (exemple)",
+      "quartier": "Lyon 6e",
+      "note": 5,
+      "date": "2026-06",
+      "service": "Mise aux normes",
+      "famille": "plomberie",
+      "texte": "Texte d'exemple : diagnostic honnête et travaux étalés selon nos priorités."
+    },
+    {
+      "auteur": "Avis fictif F. (exemple)",
+      "quartier": "Caluire-et-Cuire",
+      "note": 5,
+      "date": "2026-05",
+      "service": "Borne de recharge",
+      "famille": "chauffageClimatisation",
+      "texte": "Texte d'exemple : devis clair, prix respecté, borne posée en une journée."
+    }
+  ],
+  "devis": {
+    "intro": "Décrivez votre projet : nous vous rappelons sous 24 h ouvrées pour convenir d'une visite gratuite.",
+    "delaiUrgence": "Urgence (dans la journée)"
+  },
+  "accueil": {
+    "hero": {
+      "surtitre": "Électricien à Lyon depuis",
+      "surtitreSansAnciennete": "Électricien à Lyon",
+      "titreUrgence": "Une urgence ?",
+      "libelleNumeroUrgence": "Ligne d'urgence 7j/7",
+      "photo": {
+        "src": "/images/photos/accueil-hero.jpg",
+        "alt": "Intérieur d'un tableau électrique ouvert : rangée de disjoncteurs et câbles bleus raccordés à des bornes"
+      }
+    },
+    "services": {
+      "titre": "Nos savoir-faire",
+      "intro": "Deux domaines complémentaires, une même exigence : des installations sûres, conformes et posées dans les règles de l'art.",
+      "lienVoir": "Découvrir nos services",
+      "photos": {
+        "electricite": {
+          "src": "/images/photos/accueil-electricite.jpg",
+          "alt": "Boîte d'encastrement ouverte dans un mur, avec fils de couleur reliés à des borniers jaunes"
+        },
+        "bornes": {
+          "src": "/images/photos/accueil-bornes.jpg",
+          "alt": "Prise de recharge d'une voiture électrique avec son câble branché, voyant bleu allumé"
+        }
+      }
+    },
+    "arguments": {
+      "titre": "Pourquoi choisir {nomCourt} ?",
+      "intro": "Des engagements concrets, tenus sur chaque chantier, du simple dépannage à la rénovation complète."
+    },
+    "chiffres": {
+      "titre": "{nomCourt} en quelques chiffres"
+    },
+    "avis": {
+      "titre": "Ce que disent nos clients",
+      "intro": "La satisfaction de nos clients est notre meilleure publicité.",
+      "noteSur": "Note : {note} sur 5"
+    },
+    "zones": {
+      "titre": "Zones d'intervention",
+      "titreCommunes": "Métropole et alentours",
+      "titreDelais": "Nos délais",
+      "libelleUrgence": "Urgence",
+      "libelleDevis": "Devis"
+    },
+    "ctaFinal": {
+      "titre": "Un projet ? Parlons-en.",
+      "ou": "Ou appelez-nous au"
+    }
+  },
+  "pages": {
+    "entreprise": {
+      "hero": {
+        "surtitre": "L'entreprise",
+        "titre": "Des électriciens lyonnais, exigeants et transparents",
+        "photo": {
+          "src": "/images/photos/entreprise-hero.jpg",
+          "alt": "Trois pinces d'électricien à manches noirs posées sur un plan de travail en bois"
+        },
+        "accroche": "Depuis {anneeCreation}, une équipe d'électriciens qualifiés au service des particuliers, copropriétés et commerces de Lyon et de sa métropole.",
+        "dependDe": [
+          "anneeCreation"
+        ],
+        "accrocheRepli": "Une équipe d'électriciens au service des particuliers, copropriétés et commerces de Lyon et de sa métropole."
+      },
+      "histoire": {
+        "titre": "Notre histoire",
+        "photo": {
+          "src": "/images/photos/entreprise-fondateur.jpg",
+          "alt": "Multimètre à pince et câbles d'électricien posés sur un carrelage"
+        }
+      },
+      "valeurs": {
+        "titre": "Nos valeurs",
+        "intro": "Trois principes guident chacune de nos interventions, du remplacement d'une prise à la rénovation complète."
+      },
+      "certifications": {
+        "titre": "Certifications et garanties",
+        "intro": "Des qualifications à jour pour intervenir en toute conformité, et des travaux couverts après réception."
+      },
+      "zones": {
+        "titre": "Où intervenons-nous ?"
+      },
+      "ctaFinal": {
+        "titre": "Travaillons ensemble sur votre projet"
+      }
+    },
+    "plomberie": {
+      "hero": {
+        "surtitre": "Électricité à Lyon",
+        "titre": "Électricien à Lyon : tableau, mise aux normes et dépannage",
+        "photo": {
+          "src": "/images/photos/electricite-hero.jpg",
+          "alt": "Deux fiches branchées sur une prise murale, dans la lumière chaude d'une pièce"
+        },
+        "accroche": "Du dépannage urgent à la mise aux normes complète, nos électriciens interviennent avec méthode et propreté, partout à Lyon.",
+        "accrocheSansUrgence": "Du dépannage à la mise aux normes complète, nos électriciens interviennent avec méthode et propreté, partout à Lyon."
+      },
+      "prestations": {
+        "titre": "Nos prestations d'électricité",
+        "intro": "Chaque intervention commence par un diagnostic précis : vous savez ce que nous faisons, pourquoi, et combien cela coûte."
+      },
+      "avis": {
+        "titre": "Ils nous ont confié leur électricité",
+        "intro": "Quelques retours (fictifs) de clients après un dépannage ou une rénovation."
+      },
+      "ctaFinal": {
+        "titre": "Un besoin en électricité ? Parlons-en."
+      }
+    },
+    "chauffageClimatisation": {
+      "hero": {
+        "surtitre": "Bornes de recharge et domotique à Lyon",
+        "titre": "Bornes de recharge et domotique : un confort connecté",
+        "photo": {
+          "src": "/images/photos/bornes-hero.jpg",
+          "alt": "Prise d'une voiture électrique grise, câble de recharge branché"
+        },
+        "accroche": "Borne de recharge à domicile ou en copropriété, domotique évolutive : des équipements fiables, installés dans les règles de l'art."
+      },
+      "prestations": {
+        "titre": "Nos solutions de recharge et de domotique",
+        "intro": "Nous dimensionnons chaque installation selon votre logement, votre usage et votre budget."
+      },
+      "avis": {
+        "titre": "Ils ont gagné en confort",
+        "intro": "Quelques retours (fictifs) de clients après une installation."
+      },
+      "ctaFinal": {
+        "titre": "Un projet de borne ou de domotique ?"
+      }
+    },
+    "realisations": {
+      "hero": {
+        "surtitre": "Nos réalisations",
+        "titre": "Des chantiers soignés, de Lyon à la métropole",
+        "accroche": "Tableaux, mises aux normes, bornes de recharge, domotique : quelques projets (fictifs) menés pour des particuliers et des professionnels."
+      },
+      "galerie": {
+        "titre": "Quelques chantiers récents",
+        "intro": "Chaque projet commence par une visite et un devis détaillé, et se termine par des essais devant vous. Filtrez par métier pour trouver un chantier proche du vôtre.",
+        "legendeFiltres": "Filtrer par catégorie",
+        "tous": "Tous les projets",
+        "categories": [
+          {
+            "cle": "electricite",
+            "label": "Électricité",
+            "icone": "bolt"
+          },
+          {
+            "cle": "bornes",
+            "label": "Bornes de recharge",
+            "icone": "car"
+          },
+          {
+            "cle": "domotique",
+            "label": "Domotique",
+            "icone": "sparkle"
+          }
+        ],
+        "libelleLieu": "Lieu",
+        "libelleDuree": "Durée"
+      },
+      "avis": {
+        "titre": "Ce qu'en disent nos clients",
+        "intro": "Après le chantier, ce sont eux qui en parlent le mieux."
+      },
+      "ctaFinal": {
+        "titre": "Votre projet sera notre prochaine réalisation"
+      }
+    },
+    "devis": {
+      "hero": {
+        "surtitre": "Devis gratuit et sans engagement",
+        "titre": "Demandez votre devis en quelques minutes",
+        "accroche": "Décrivez votre projet : nous vous rappelons sous 24 h ouvrées pour convenir d'une visite gratuite."
+      },
+      "formulaire": {
+        "titre": "Votre demande de devis",
+        "intro": "Plus votre description est précise, plus notre premier rappel sera utile.",
+        "mentionObligatoire": "Tous les champs marqués d'un astérisque (*) sont obligatoires.",
+        "sujetEmail": "Nouvelle demande de devis - {nom}",
+        "expediteur": "Site {nom}",
+        "bouton": "Envoyer ma demande",
+        "champs": {
+          "nom": {
+            "nomEnvoi": "Nom",
+            "label": "Nom et prénom",
+            "erreur": "Indiquez votre nom pour que nous sachions qui rappeler."
+          },
+          "telephone": {
+            "nomEnvoi": "Téléphone",
+            "label": "Téléphone",
+            "aide": "Format : 06 12 34 56 78 ou +33 6 12 34 56 78",
+            "erreur": "Indiquez un numéro français à 10 chiffres, par exemple 06 12 34 56 78."
+          },
+          "email": {
+            "label": "Adresse e-mail",
+            "aide": "Format : nom@exemple.fr",
+            "erreur": "Indiquez une adresse e-mail valide, par exemple nom@exemple.fr."
+          },
+          "typeProjet": {
+            "nomEnvoi": "Type de projet",
+            "label": "Type de projet",
+            "choisir": "Choisissez un type de projet",
+            "aide": "Facultatif"
+          },
+          "delai": {
+            "nomEnvoi": "Délai souhaité",
+            "label": "Délai souhaité",
+            "aide": "Facultatif",
+            "choisir": "Choisissez un délai"
+          },
+          "codePostal": {
+            "nomEnvoi": "Code postal",
+            "label": "Code postal du chantier",
+            "aide": "Facultatif. 5 chiffres, par exemple 69003",
+            "erreur": "Indiquez un code postal à 5 chiffres, par exemple 69003."
+          },
+          "message": {
+            "nomEnvoi": "Message",
+            "label": "Votre projet",
+            "aide": "Nature des travaux, surface, équipement actuel… (20 caractères minimum)",
+            "erreur": "Décrivez votre projet en quelques mots (20 caractères minimum)."
+          },
+          "consentement": {
+            "nomEnvoi": "Consentement",
+            "texte": "J'accepte que les informations saisies soient utilisées pour traiter ma demande de devis et me recontacter. Elles ne sont ni revendues ni utilisées à d'autres fins.",
+            "lienLabel": "En savoir plus sur notre politique de confidentialité",
+            "lienHref": "/confidentialite",
+            "erreur": "Votre accord est nécessaire pour que nous puissions traiter votre demande."
+          }
+        }
+      }
+    },
+    "devisMerci": {
+      "surtitre": "Demande envoyée",
+      "titre": "Merci, votre demande de devis est bien envoyée",
+      "texte": "Nous l'étudions avec attention et vous rappelons sous 24 h ouvrées pour convenir d'une visite gratuite.",
+      "urgence": "Une urgence en attendant ? Appelez notre ligne 7j/7 :",
+      "retourAccueil": "Retour à l'accueil",
+      "voirRealisations": "Voir nos réalisations"
+    },
+    "contact": {
+      "hero": {
+        "surtitre": "Contact",
+        "titre": "Une question, un projet, une urgence ? Parlons-en.",
+        "titreSansUrgence": "Une question, un projet ? Parlons-en.",
+        "accroche": "Appelez-nous, écrivez-nous ou laissez votre numéro : un technicien vous rappelle sur le créneau de votre choix."
+      },
+      "coordonnees": {
+        "titre": "Nos coordonnées",
+        "intro": "Notre atelier se trouve rue de l'Exemple, dans le 3e arrondissement. Les visites se font sur rendez-vous.",
+        "libelleAdresse": "Adresse",
+        "libelleTelephone": "Standard",
+        "libelleUrgence": "Urgence 7j/7",
+        "libelleEmail": "E-mail",
+        "libelleEmailDevis": "Demandes de devis",
+        "titreHoraires": "Horaires d'ouverture"
+      },
+      "carte": {
+        "titre": "Plan d'accès",
+        "description": "Plan d'accès fictif du quartier (exemple).",
+        "acces": "Accès fictif : métro ligne B, station Part-Dieu (exemple).",
+        "lienCarte": "Ouvrir le plan dans OpenStreetMap",
+        "lienCarteAide": "(nouvel onglet)",
+        "image": "/images/carte/plan-acces.webp",
+        "tuiles": {
+          "zoom": 16,
+          "x": 33651,
+          "y": 23046,
+          "colonnes": 4,
+          "lignes": 3
+        }
+      },
+      "rappel": {
+        "titre": "Être rappelé",
+        "intro": "Laissez votre numéro et le créneau qui vous arrange : nous vous rappelons dans la journée ouvrée.",
+        "mentionObligatoire": "Les champs marqués d'un astérisque (*) sont obligatoires.",
+        "sujetEmail": "Demande de rappel — site {nom}",
+        "expediteur": "Site {nom}",
+        "bouton": "Être rappelé",
+        "creneaux": [
+          "Dès que possible",
+          "Matin (8 h – 12 h)",
+          "Midi (12 h – 14 h)",
+          "Après-midi (14 h – 18 h)"
+        ],
+        "champs": {
+          "nom": {
+            "nomEnvoi": "Nom",
+            "label": "Nom",
+            "erreur": "Indiquez votre nom pour que nous sachions qui rappeler."
+          },
+          "telephone": {
+            "nomEnvoi": "Téléphone",
+            "label": "Téléphone",
+            "aide": "Format : 06 12 34 56 78 ou +33 6 12 34 56 78",
+            "erreur": "Indiquez un numéro français à 10 chiffres, par exemple 06 12 34 56 78."
+          },
+          "creneau": {
+            "nomEnvoi": "Créneau",
+            "label": "Créneau de rappel",
+            "choisir": "Choisissez un créneau",
+            "erreur": "Choisissez le créneau qui vous arrange."
+          },
+          "motif": {
+            "nomEnvoi": "Motif",
+            "label": "Objet de votre appel",
+            "aide": "Facultatif, 200 caractères maximum"
+          },
+          "consentement": {
+            "nomEnvoi": "Consentement",
+            "texte": "J'accepte que mon nom et mon numéro soient utilisés uniquement pour me rappeler au sujet de ma demande.",
+            "lienLabel": "En savoir plus sur notre politique de confidentialité",
+            "lienHref": "/confidentialite",
+            "erreur": "Votre accord est nécessaire pour que nous puissions vous rappeler."
+          }
+        }
+      },
+      "devisEncart": {
+        "titre": "Un projet précis ?",
+        "texte": "Pour une mise aux normes, une borne de recharge ou un projet de domotique, décrivez votre projet en détail : nous préparons la visite en conséquence.",
+        "bouton": "Demander un devis détaillé"
+      },
+      "zones": {
+        "titre": "Nous intervenons près de chez vous"
+      }
+    },
+    "contactMerci": {
+      "surtitre": "Demande envoyée",
+      "titre": "Merci, nous vous rappelons très vite",
+      "texte": "Votre demande de rappel est bien enregistrée. Un technicien vous appelle sur le créneau choisi, dans la journée ouvrée.",
+      "urgence": "Une urgence en attendant ? Appelez notre ligne 7j/7 :",
+      "retourAccueil": "Retour à l'accueil",
+      "voirRealisations": "Voir nos réalisations"
+    },
+    "confidentialite": {
+      "surtitre": "Informations légales",
+      "titre": "Politique de confidentialité",
+      "intro": "Cette page explique quelles données personnelles {nom} collecte via ce site, pourquoi, combien de temps elles sont conservées et comment exercer vos droits.",
+      "miseAJour": "Dernière mise à jour : [À compléter : date]",
+      "sections": [
+        {
+          "titre": "Responsable du traitement",
+          "paragraphes": [
+            "Le responsable du traitement est {nom}, {formeJuridique}, dont le siège est situé {adresse}, représentée par {fondateur}.",
+            "Contact pour toute question relative à vos données : {email}."
+          ]
+        },
+        {
+          "titre": "Données collectées",
+          "paragraphes": [
+            "Nous ne collectons que les données que vous nous transmettez volontairement :"
+          ],
+          "liste": [
+            "formulaire de demande de devis : nom, téléphone, adresse e-mail, description du projet et, si vous les indiquez, code postal du chantier, type de projet et délai souhaité ;",
+            "formulaire de rappel : nom, téléphone, créneau de rappel et, si vous le souhaitez, l'objet de votre appel ;",
+            "e-mails et appels : les informations que vous choisissez de nous communiquer."
+          ]
+        },
+        {
+          "titre": "Finalités et bases légales",
+          "liste": [
+            "Répondre à votre demande de devis ou de rappel, organiser la visite technique et établir un devis : mesures précontractuelles prises à votre demande (article 6.1.b du RGPD) ;",
+            "Vous recontacter au sujet de cette demande : votre consentement, recueilli par la case à cocher du formulaire (article 6.1.a du RGPD), que vous pouvez retirer à tout moment ;",
+            "Respecter nos obligations comptables et fiscales si un devis est signé : obligation légale (article 6.1.c du RGPD)."
+          ],
+          "paragraphes": [
+            "Vos données ne sont ni revendues, ni louées, ni utilisées à des fins de prospection commerciale sans votre accord."
+          ]
+        },
+        {
+          "titre": "Destinataires",
+          "paragraphes": [
+            "Vos données sont destinées aux seuls membres de l'équipe de {nom} chargés de traiter votre demande.",
+            "Les formulaires sont transmis par un prestataire d'envoi de formulaires (Web3Forms), qui agit en qualité de sous-traitant et achemine votre message jusqu'à notre messagerie. [À compléter : vérifier la localisation des serveurs du prestataire et, en cas de transfert hors de l'Union européenne, les garanties appropriées (clauses contractuelles types).]"
+          ]
+        },
+        {
+          "titre": "Durées de conservation",
+          "liste": [
+            "Demande restée sans suite : 3 ans à compter de notre dernier échange, puis suppression ;",
+            "Devis signé et facture : 10 ans, conformément aux obligations comptables ;",
+            "Demande de rappel : supprimée dès que l'échange a eu lieu, sauf si elle débouche sur un devis."
+          ]
+        },
+        {
+          "titre": "Sécurité",
+          "paragraphes": [
+            "Le site est servi en HTTPS. L'accès aux demandes reçues est limité aux personnes habilitées et protégé par mot de passe. [À compléter : mesures propres à l'entreprise.]"
+          ]
+        },
+        {
+          "titre": "Cookies et traceurs",
+          "paragraphes": [
+            "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience, de publicité ou de réseau social. Aucun bandeau de consentement n'est donc nécessaire.",
+            "Le plan d'accès de la page Contact est une image hébergée sur notre propre site : son affichage n'envoie aucune information à un service tiers."
+          ]
+        },
+        {
+          "titre": "Vos droits",
+          "paragraphes": [
+            "Conformément au RGPD et à la loi « Informatique et Libertés », vous disposez des droits suivants sur vos données :"
+          ],
+          "liste": [
+            "droit d'accès et de rectification ;",
+            "droit à l'effacement et à la limitation du traitement ;",
+            "droit d'opposition et droit de retirer votre consentement à tout moment ;",
+            "droit à la portabilité de vos données ;",
+            "droit de définir des directives relatives au sort de vos données après votre décès."
+          ]
+        },
+        {
+          "titre": "Exercer vos droits",
+          "paragraphes": [
+            "Écrivez-nous à {email} ou par courrier à {nom}, {adresse}. Nous vous répondons dans un délai d'un mois.",
+            "Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (www.cnil.fr)."
+          ]
+        }
+      ]
+    },
+    "mentionsLegales": {
+      "surtitre": "Informations légales",
+      "titre": "Mentions légales",
+      "intro": "Conformément à l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), voici l'identité des différents intervenants de ce site.",
+      "miseAJour": "Dernière mise à jour : [À compléter : date]",
+      "sections": [
+        {
+          "titre": "Éditeur du site",
+          "liste": [
+            "Raison sociale : {nom}",
+            "Forme juridique : {formeJuridique}",
+            "Siège social : {adresse}",
+            "SIRET : {siret} — RCS Lyon [À compléter]",
+            "Numéro de TVA intracommunautaire : [À compléter]",
+            "Téléphone : {telephone}",
+            "E-mail : {email}",
+            "Directeur de la publication : {fondateur}, {fondateurRole}"
+          ]
+        },
+        {
+          "titre": "Hébergement",
+          "paragraphes": [
+            "Le site est hébergé par : [À compléter : nom de l'hébergeur, raison sociale, adresse postale et numéro de téléphone]."
+          ]
+        },
+        {
+          "titre": "Assurance professionnelle",
+          "paragraphes": [
+            "{assurances} souscrites auprès de [À compléter : nom et adresse de l'assureur], couvrant les travaux réalisés en France métropolitaine. Les références du contrat figurent sur chaque devis."
+          ]
+        },
+        {
+          "titre": "Médiation de la consommation",
+          "paragraphes": [
+            "Conformément aux articles L. 612-1 et suivants du Code de la consommation, en cas de litige non résolu avec nous, vous pouvez recourir gratuitement au médiateur de la consommation dont nous relevons : [À compléter : nom, adresse postale et site internet du médiateur]."
+          ]
+        },
+        {
+          "titre": "Propriété intellectuelle",
+          "paragraphes": [
+            "L'ensemble des textes, photographies, logos et éléments graphiques de ce site appartiennent à {nom}, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable."
+          ]
+        },
+        {
+          "titre": "Données personnelles",
+          "paragraphes": [
+            "Le traitement des données transmises par les formulaires est décrit dans notre politique de confidentialité. Ce site ne dépose aucun cookie."
+          ]
+        },
+        {
+          "titre": "Crédits",
+          "liste": [
+            "Polices de caractères : Archivo et Inter, sous licence SIL Open Font License, hébergées sur ce site ;",
+            "Plan d'accès : données © les contributeurs OpenStreetMap, sous licence ODbL ;",
+            "Photographies : [À compléter : auteur ou banque d'images]."
+          ]
+        },
+        {
+          "titre": "Site de démonstration",
+          "demo": true,
+          "paragraphes": [
+            "{nom} est une entreprise fictive. Les coordonnées, avis, chiffres et certifications présentés sur ce site sont inventés et ne doivent pas être utilisés pour une entreprise réelle."
+          ]
+        }
+      ]
+    }
+  },
+  "partage": {
+    "image": "/images/og-image.jpg",
+    "imageAlt": "VoltAlpes Lyon, électricien à Lyon : intérieur d'un tableau électrique"
+  },
+  "seo": {
+    "accueil": {
+      "title": "VoltAlpes Lyon — Électricien à Lyon (site d'exemple)",
+      "description": "Électricité, bornes de recharge et domotique à Lyon et alentours. Devis gratuit sous 48 h, dépannage 7j/7 en moins de 2 h.",
+      "dependDe": [
+        "urgence"
+      ],
+      "descriptionRepli": "Électricité, bornes de recharge et domotique à Lyon et alentours. Devis gratuit sous 48 h."
+    },
+    "entreprise": {
+      "title": "L'entreprise — VoltAlpes Lyon",
+      "description": "Artisan électricien lyonnais depuis {anneeCreation} : une équipe qualifiée, des valeurs d'exigence et de transparence.",
+      "dependDe": [
+        "anneeCreation"
+      ],
+      "descriptionRepli": "Artisan électricien lyonnais : des valeurs d'exigence et de transparence."
+    },
+    "plomberie": {
+      "title": "Électricité à Lyon — VoltAlpes Lyon",
+      "description": "Tableau électrique, mise aux normes, dépannage : vos travaux d'électricité à Lyon."
+    },
+    "chauffageClimatisation": {
+      "title": "Bornes de recharge et domotique à Lyon — VoltAlpes Lyon",
+      "description": "Installation de bornes de recharge et de domotique à Lyon et dans la métropole."
+    },
+    "realisations": {
+      "title": "Nos réalisations — VoltAlpes Lyon",
+      "description": "Tableaux, bornes de recharge, domotique : découvrez nos chantiers à Lyon et dans la métropole."
+    },
+    "devis": {
+      "title": "Demander un devis gratuit — VoltAlpes Lyon",
+      "description": "Décrivez votre projet d'électricité, de borne de recharge ou de domotique : réponse sous 24 h, visite gratuite."
+    },
+    "devisMerci": {
+      "title": "Demande de devis envoyée — VoltAlpes Lyon",
+      "description": "Votre demande de devis a bien été envoyée : nous vous rappelons sous 24 h ouvrées."
+    },
+    "contact": {
+      "title": "Contact et horaires — VoltAlpes Lyon",
+      "description": "Adresse, téléphone, horaires et plan d'accès de VoltAlpes Lyon (3e). Demandez à être rappelé ou appelez notre ligne de dépannage 7j/7.",
+      "dependDe": [
+        "urgence"
+      ],
+      "descriptionRepli": "Adresse, téléphone, horaires et plan d'accès de VoltAlpes Lyon (3e). Demandez à être rappelé ou appelez-nous."
+    },
+    "contactMerci": {
+      "title": "Demande de rappel envoyée — VoltAlpes Lyon",
+      "description": "Votre demande de rappel a bien été envoyée : nous vous recontactons sur le créneau choisi."
+    },
+    "confidentialite": {
+      "title": "Politique de confidentialité — VoltAlpes Lyon",
+      "description": "Données personnelles collectées par les formulaires du site, finalités, durées de conservation et exercice de vos droits (RGPD)."
+    },
+    "mentionsLegales": {
+      "title": "Mentions légales — VoltAlpes Lyon",
+      "description": "Éditeur du site, hébergeur, médiateur de la consommation, assurance et crédits du site VoltAlpes Lyon."
+    }
+  },
+  "ui": {
+    "footer": {
+      "zonesMarseille": "{ville}, tous arrondissements",
+      "mentionFictive": "Site de démonstration (exemple) : {nom} est une entreprise fictive. Coordonnées, avis, chiffres et certifications sont inventés."
+    }
+  }
+}

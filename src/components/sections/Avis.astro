@@ -1,0 +1,54 @@
+---
+import site, { SEUIL_AVIS } from '../../lib/site';
+import Icone from '../Icone.astro';
+
+const { accueil } = site;
+const t = accueil.avis;
+
+interface Props {
+	titre?: string;
+	intro?: string;
+	/** Filtre les avis par famille de services (sinon : tous) */
+	famille?: string;
+}
+
+const { titre = t.titre, intro = t.intro, famille } = Astro.props;
+const avis = famille ? site.avis.filter((a) => a.famille === famille) : site.avis;
+
+const formatDate = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const dateLisible = (aaaaMm: string) => formatDate.format(new Date(`${aaaaMm}-01T12:00:00`));
+---
+
+{avis.length >= SEUIL_AVIS && (
+<section aria-labelledby="avis-titre" class="border-t border-bordure py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4">
+		<div class="max-w-2xl">
+			<h2 id="avis-titre" class="text-2xl sm:text-3xl">{titre}</h2>
+			<p class="mt-2 leading-relaxed">{intro}</p>
+		</div>
+
+		<ul class="mt-6 grid gap-x-8 md:grid-cols-3">
+			{avis.map((a) => (
+				<li class="border-t border-bordure py-4">
+					<figure class="flex h-full flex-col">
+						<p class="flex gap-0.5 text-nuit">
+							{Array.from({ length: 5 }, (_, i) => (
+								<Icone nom="star" class:list={['size-4', i >= a.note && 'opacity-25']} />
+							))}
+							<span class="sr-only">{t.noteSur.replace('{note}', String(a.note))}</span>
+						</p>
+						<blockquote class="mt-2 flex-1 leading-relaxed text-nuit">
+							<p>{`« ${a.texte} »`}</p>
+						</blockquote>
+						<figcaption class="mt-2 text-sm">
+							<span class="block font-semibold text-nuit">{a.auteur}</span>
+							<span class="block">{a.quartier} · {a.service}</span>
+							<time datetime={a.date} class="block">{dateLisible(a.date)}</time>
+						</figcaption>
+					</figure>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+)}

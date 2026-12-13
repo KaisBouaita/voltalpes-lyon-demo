@@ -1,0 +1,93 @@
+---
+import site, { afficheMentionsDemo, nomAffiche, horairesAffiches, urgencePubliee, certificationsPubliees } from '../lib/site';
+import { remplir } from '../lib/jetons';
+
+import { navigation } from '../lib/navigation';
+
+const { entreprise, coordonnees, zones, ui } = site;
+const f = ui.footer;
+const annee = new Date().getFullYear();
+const certifications = certificationsPubliees().slice(0, 3);
+---
+
+<footer class="fond-nuit text-sur-nuit/85">
+	<div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
+		<!-- Présentation -->
+		<div>
+			<p class="font-titre text-2xl font-fort text-sur-nuit">{nomAffiche.ligne1}</p>
+			{nomAffiche.ligne2 && (
+				<p class="text-sm font-medium tracking-[0.2em] text-sur-nuit/70 uppercase">{nomAffiche.ligne2}</p>
+			)}
+			<p class="mt-4 text-sm leading-relaxed">{remplir(entreprise.descriptionCourte)}</p>
+			{certifications.length > 0 && (
+				<ul class="mt-4 flex flex-wrap gap-2">
+					{certifications.map((c) => (
+						<li class="rounded-puce border border-sur-nuit/30 px-3 py-1 text-sm">{c.nom}</li>
+					))}
+				</ul>
+			)}
+		</div>
+
+		<!-- Navigation -->
+		<nav aria-label={f.titreNavigation}>
+			<h2 class="font-titre text-lg text-sur-nuit">{f.titreNavigation}</h2>
+			<ul class="mt-4 space-y-2 text-sm">
+				{navigation.map((item) => (
+					<li><a href={item.href} class="hover:text-sur-nuit hover:underline">{item.label}</a></li>
+				))}
+				<li><a href={ui.ctaDevisHref} class="hover:text-sur-nuit hover:underline">{ui.ctaDevis}</a></li>
+			</ul>
+		</nav>
+
+		<!-- Contact + horaires -->
+		<div>
+			<h2 class="font-titre text-lg text-sur-nuit">{f.titreContact}</h2>
+			<address class="mt-4 space-y-2 text-sm not-italic">
+				<p>{coordonnees.adresse.rue}<br />{coordonnees.adresse.codePostal} {coordonnees.adresse.ville}</p>
+				<p><a href={`tel:${coordonnees.telephoneLien}`} class="hover:text-sur-nuit hover:underline">{coordonnees.telephone}</a></p>
+				<p><a href={`mailto:${coordonnees.email}`} class="hover:text-sur-nuit hover:underline">{coordonnees.email}</a></p>
+			</address>
+			<h3 class="mt-6 font-titre text-base text-sur-nuit">{f.titreHoraires}</h3>
+			<dl class="mt-2 space-y-1 text-sm">
+				{horairesAffiches.map((h) => (
+					<div class="flex justify-between gap-4">
+						<dt>{h.jours}</dt>
+						<dd>{h.heures}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+
+		<!-- Zones -->
+		<div>
+			<h2 class="font-titre text-lg text-sur-nuit">{f.titreZones}</h2>
+			<p class="mt-4 text-sm">{remplir(f.zonesMarseille)}</p>
+			<ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+				{zones.communes.map((c) => <li>{c}</li>)}
+			</ul>
+			{urgencePubliee && coordonnees.urgenceTexte && (
+				<p class="mt-4 text-sm font-semibold text-sur-nuit">{coordonnees.urgenceTexte}</p>
+			)}
+		</div>
+	</div>
+
+	<div class="border-t border-sur-nuit/15">
+		<div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-sur-nuit/70 md:flex-row md:items-center md:justify-between">
+			<div class="space-y-1">
+				{afficheMentionsDemo && <p>{remplir(f.mentionFictive)}</p>}
+				<p>© {annee} {entreprise.nom}. {f.droits}</p>
+			</div>
+			<nav aria-label={f.titreLiensLegaux}>
+				<ul class="flex flex-wrap gap-x-6 text-sm">
+					{f.liensLegaux.map((lien) => (
+						<li>
+							<a href={lien.href} class="inline-flex min-h-11 items-center text-sur-nuit/85 underline-offset-4 hover:text-sur-nuit hover:underline">
+								{lien.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</div>
+	</div>
+</footer>

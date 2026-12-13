@@ -1,0 +1,29 @@
+---
+/**
+ * Champs cachés communs aux formulaires envoyés à Web3Forms.
+ * - Clé d'accès lue depuis .env via astro:env (PUBLIC_WEB3FORMS_ACCESS_KEY), jamais en dur.
+ * - Redirection : URL absolue construite depuis `site` (PUBLIC_SITE_URL).
+ * - Anti-spam : case « botcheck » cachée (honeypot Web3Forms).
+ */
+import { PUBLIC_WEB3FORMS_ACCESS_KEY } from 'astro:env/client';
+import { remplir } from '../lib/jetons';
+
+interface Props {
+	/** Sujet de l'e-mail reçu ; jetons {nom}, {ville}… remplacés */
+	sujet: string;
+	/** Nom d'expéditeur de l'e-mail reçu ; jetons remplacés */
+	expediteur: string;
+	/** Chemin de la page de confirmation, ex. /devis/merci */
+	redirection: string;
+}
+
+const { sujet, expediteur, redirection } = Astro.props;
+const urlRedirection = new URL(redirection, Astro.site).href;
+---
+
+<input type="hidden" name="access_key" value={PUBLIC_WEB3FORMS_ACCESS_KEY} />
+<input type="hidden" name="subject" value={remplir(sujet)} />
+<input type="hidden" name="from_name" value={remplir(expediteur)} />
+<input type="hidden" name="redirect" value={urlRedirection} />
+<!-- Honeypot : invisible pour les humains, Web3Forms rejette l'envoi s'il est coché -->
+<input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />

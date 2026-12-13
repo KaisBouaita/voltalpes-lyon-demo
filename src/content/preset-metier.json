@@ -1,0 +1,293 @@
+{
+  "schema": {
+    "type": "Electrician"
+  },
+  "services": {
+    "plomberie": {
+      "slug": "electricite",
+      "ancre": "electricite",
+      "titre": "Électricité générale",
+      "intro": "Du dépannage urgent à la mise aux normes complète, nos électriciens interviennent avec méthode et propreté.",
+      "dependDe": [
+        "urgence"
+      ],
+      "introRepli": "Du dépannage à la mise aux normes complète, nos électriciens interviennent avec méthode et propreté.",
+      "items": [
+        {
+          "slug": "tableau-electrique",
+          "titre": "Tableau électrique",
+          "description": "Remplacement ou création de tableau, disjoncteurs différentiels, repérage des circuits.",
+          "icone": "bolt",
+          "points": [
+            "Dimensionnement selon vos usages",
+            "Repérage clair de chaque circuit",
+            "Attestation de conformité remise"
+          ]
+        },
+        {
+          "slug": "mise-aux-normes",
+          "titre": "Mise aux normes",
+          "description": "Diagnostic et mise en conformité NF C 15-100 : terre, prises, sécurité des pièces d'eau.",
+          "icone": "shield",
+          "points": [
+            "Diagnostic complet de l'installation",
+            "Travaux par étapes si besoin",
+            "Rapport détaillé pour la vente ou la location"
+          ]
+        },
+        {
+          "slug": "depannage",
+          "titre": "Dépannage électrique",
+          "description": "Panne de courant, disjoncteur qui saute, court-circuit : recherche de panne et réparation.",
+          "icone": "wrench",
+          "points": [
+            {
+              "texte": "Intervention rapide, 7j/7",
+              "dependDe": [
+                "urgence"
+              ]
+            },
+            "Recherche de panne méthodique",
+            "Réparation durable, pas de rustine"
+          ]
+        },
+        {
+          "slug": "eclairage-prises",
+          "titre": "Éclairage et prises",
+          "description": "Création de points lumineux, prises supplémentaires, spots encastrés et interrupteurs.",
+          "icone": "plug",
+          "points": [
+            "Plan d'implantation défini avec vous",
+            "Éclairage LED économe",
+            "Saignées rebouchées proprement"
+          ]
+        }
+      ]
+    },
+    "chauffageClimatisation": {
+      "slug": "bornes-domotique",
+      "ancre": "bornes",
+      "titre": "Bornes de recharge et domotique",
+      "intro": "Une maison plus pratique et prête pour la voiture électrique, avec des équipements fiables et évolutifs.",
+      "items": [
+        {
+          "slug": "borne-de-recharge",
+          "titre": "Borne de recharge",
+          "description": "Installation de borne ou de prise renforcée à domicile ou en copropriété, avec protection dédiée.",
+          "dependDe": [
+            "certifications"
+          ],
+          "descriptionRepli": "Installation de borne ou de prise renforcée à domicile ou en copropriété.",
+          "icone": "car",
+          "points": [
+            "Étude de la puissance disponible",
+            "Ligne dédiée et protection adaptée",
+            "Démarches de copropriété facilitées"
+          ]
+        },
+        {
+          "slug": "domotique",
+          "titre": "Domotique",
+          "description": "Volets, éclairage, température et alarmes pilotables depuis votre téléphone.",
+          "icone": "sparkle",
+          "points": [
+            "Solutions filaires ou sans fil",
+            "Scénarios simples au quotidien",
+            "Évolutif pièce par pièce"
+          ]
+        },
+        {
+          "slug": "delestage",
+          "titre": "Pilotage de la consommation",
+          "description": "Délesteur et programmation horaire pour recharger sans dépasser votre puissance souscrite.",
+          "icone": "clock",
+          "points": [
+            "Recharge aux heures creuses",
+            "Pas de coupure du reste du logement",
+            "Suivi de consommation"
+          ]
+        }
+      ]
+    }
+  },
+  "arguments": [
+    {
+      "titre": "Devis gratuit sous 48 h",
+      "texte": "Visite technique offerte et devis détaillé, poste par poste.",
+      "icone": "document"
+    },
+    {
+      "titre": "Urgence en moins de 2 h",
+      "texte": "Une astreinte 7j/7 pour les pannes de courant et les départs de feu électriques.",
+      "icone": "clock",
+      "dependDe": [
+        "urgence"
+      ]
+    },
+    {
+      "titre": "Prix annoncé = prix facturé",
+      "texte": "Aucun supplément caché : le devis signé fait foi.",
+      "icone": "euro"
+    },
+    {
+      "titre": "Techniciens qualifiés",
+      "texte": "Équipe formée à la norme NF C 15-100 et aux bornes de recharge.",
+      "icone": "badge",
+      "dependDe": [
+        "certifications"
+      ]
+    },
+    {
+      "titre": "Chantier propre",
+      "texte": "Protection des sols, évacuation des déchets, nettoyage en fin d'intervention.",
+      "icone": "sparkle"
+    },
+    {
+      "titre": "Garantie décennale",
+      "texte": "Tous nos travaux sont couverts et suivis après réception.",
+      "icone": "shield",
+      "dependDe": [
+        "assurances"
+      ]
+    }
+  ],
+  "devis": {
+    "typesProjet": [
+      "Dépannage électrique",
+      "Tableau électrique",
+      "Mise aux normes",
+      "Éclairage et prises",
+      "Borne de recharge",
+      "Domotique",
+      "Autre"
+    ],
+    "typesLogement": [
+      "Appartement",
+      "Maison",
+      "Local professionnel"
+    ],
+    "delais": [
+      "Cette semaine",
+      "Ce mois-ci",
+      "Pas pressé"
+    ]
+  },
+  "pages": {
+    "plomberie": {
+      "methode": {
+        "titre": "Comment se déroule votre chantier",
+        "intro": "Une démarche claire, de votre premier appel jusqu'au suivi après travaux.",
+        "etapes": [
+          {
+            "titre": "Diagnostic",
+            "texte": "Nous écoutons votre besoin et nous déplaçons pour constater l'état de votre installation."
+          },
+          {
+            "titre": "Devis détaillé",
+            "texte": "Vous recevez un devis poste par poste, sans engagement, sous 72 h."
+          },
+          {
+            "titre": "Travaux soignés",
+            "texte": "Sols protégés, coupures de courant annoncées, chantier nettoyé en fin de journée."
+          },
+          {
+            "titre": "Contrôle et suivi",
+            "texte": "Essais devant vous, attestation de conformité et garantie sur l'ensemble des travaux."
+          }
+        ]
+      },
+      "arguments": {
+        "titre": "Votre électricien, en toute confiance",
+        "intro": "Des engagements tenus sur chaque intervention, du simple dépannage à la rénovation complète."
+      },
+      "faq": {
+        "titre": "Questions fréquentes sur l'électricité",
+        "questions": [
+          {
+            "question": "Intervenez-vous en urgence le week-end ?",
+            "reponse": "Oui. Notre ligne d'urgence fonctionne 7j/7 pour les pannes de courant et les disjoncteurs qui sautent, avec une intervention en moins de 2 heures sur Lyon.",
+            "dependDe": [
+              "urgence"
+            ]
+          },
+          {
+            "question": "Mon installation est ancienne : dois-je tout refaire ?",
+            "reponse": "Pas forcément. Un diagnostic permet de hiérarchiser les travaux et de les étaler selon vos priorités et votre budget."
+          },
+          {
+            "question": "Combien de temps dure le remplacement d'un tableau ?",
+            "reponse": "En général une journée pour un logement standard. Le planning précis figure sur votre devis."
+          },
+          {
+            "question": "Remettez-vous une attestation de conformité ?",
+            "reponse": "Oui, à l'issue des travaux, avec les essais réalisés devant vous."
+          },
+          {
+            "question": "Le devis est-il vraiment gratuit ?",
+            "reponse": "Oui : la visite technique et le devis sont gratuits et sans engagement. Le prix indiqué sur le devis signé est celui que vous payez."
+          }
+        ]
+      }
+    },
+    "chauffageClimatisation": {
+      "methode": {
+        "titre": "De l'étude à la mise en service",
+        "intro": "Un accompagnement complet, y compris pour les démarches de copropriété.",
+        "etapes": [
+          {
+            "titre": "Étude",
+            "texte": "Visite, relevés et calcul de la puissance disponible pour choisir l'équipement juste dimensionné."
+          },
+          {
+            "titre": "Devis",
+            "texte": "Un devis détaillé et, en copropriété, les éléments techniques à présenter au syndic."
+          },
+          {
+            "titre": "Installation",
+            "texte": "Pose par nos techniciens, raccordements et mise en service dans les règles de l'art."
+          },
+          {
+            "titre": "Prise en main",
+            "texte": "Réglages, explications d'usage et suivi après installation."
+          }
+        ]
+      },
+      "arguments": {
+        "titre": "Des installateurs qualifiés et engagés",
+        "intro": "Des techniciens formés et des engagements concrets, de l'étude jusqu'à la prise en main.",
+        "dependDe": [
+          "certifications"
+        ],
+        "introRepli": "Des engagements concrets, de l'étude jusqu'à la prise en main."
+      },
+      "faq": {
+        "titre": "Questions fréquentes sur les bornes et la domotique",
+        "questions": [
+          {
+            "question": "Puis-je installer une borne en copropriété ?",
+            "reponse": "Oui : le droit à la prise permet d'installer une borne sur sa place. Nous vous fournissons les éléments techniques à présenter au syndic."
+          },
+          {
+            "question": "Mon compteur supporte-t-il une borne de recharge ?",
+            "reponse": "Cela dépend de votre puissance souscrite et de votre installation. Notre étude vérifie ce point avant tout devis."
+          },
+          {
+            "question": "Existe-t-il des aides pour une borne de recharge ?",
+            "reponse": "Des aides existent sous conditions. Nous vérifions votre éligibilité et vous accompagnons dans les démarches.",
+            "dependDe": [
+              "certifications"
+            ]
+          },
+          {
+            "question": "La domotique est-elle réservée aux logements neufs ?",
+            "reponse": "Non. Des solutions sans fil s'ajoutent à un logement existant, sans gros travaux."
+          },
+          {
+            "question": "Puis-je commencer petit et compléter plus tard ?",
+            "reponse": "Oui. Nous privilégions des systèmes évolutifs, pièce par pièce."
+          }
+        ]
+      }
+    }
+  }
+}

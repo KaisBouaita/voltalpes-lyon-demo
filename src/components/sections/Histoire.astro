@@ -1,0 +1,41 @@
+---
+import site from '../../lib/site';
+import { remplir } from '../../lib/jetons';
+import EmplacementImage from '../EmplacementImage.astro';
+import { imagePresente } from '../../lib/photo';
+
+interface Props {
+	titre: string;
+	photo: { src: string; alt: string };
+}
+
+const { titre, photo } = Astro.props;
+const { entreprise } = site;
+const dirigeant = entreprise.fondateur;
+const citation = dirigeant?.citation;
+const avecPhoto = imagePresente(photo.src);
+---
+
+<section aria-labelledby="histoire-titre" class="bg-fond py-10 lg:py-14">
+	<div class:list={['mx-auto grid max-w-7xl gap-8 px-4 lg:gap-12', avecPhoto && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]']}>
+		<div>
+			<h2 id="histoire-titre" class="text-2xl sm:text-3xl">{titre}</h2>
+			<p class="mt-3 text-lg leading-relaxed">{remplir(entreprise.descriptionLongue)}</p>
+			{citation && (
+				<figure class="mt-6 border-l-4 border-nuit pl-5">
+					<blockquote class="font-titre text-xl leading-snug text-nuit">
+						<p>{`« ${citation} »`}</p>
+					</blockquote>
+					{dirigeant?.nom && (
+						<figcaption class="mt-3 text-sm">
+							<span class="font-semibold text-nuit">{dirigeant.nom}</span>
+							{dirigeant.role && ` · ${dirigeant.role}`}
+						</figcaption>
+					)}
+				</figure>
+			)}
+		</div>
+
+		{avecPhoto && <EmplacementImage {...photo} class="max-w-md self-start rounded-carte" />}
+	</div>
+</section>

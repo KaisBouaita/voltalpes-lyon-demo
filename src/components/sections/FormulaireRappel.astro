@@ -1,0 +1,96 @@
+---
+/**
+ * Formulaire de rappel court (POST Web3Forms, sans JavaScript) + encart vers la demande de devis détaillée.
+ * Après envoi, Web3Forms redirige vers /contact/merci.
+ */
+import { donnees as site } from '../../lib/site';
+import ChampFormulaire from '../ChampFormulaire.astro';
+import ChampConsentement from '../ChampConsentement.astro';
+import ChampsWeb3Forms from '../ChampsWeb3Forms.astro';
+import Bouton from '../Bouton.astro';
+import Icone from '../Icone.astro';
+import { motifTelephone, decrit, classeControle, classeBoutonEnvoi } from '../../lib/formulaire';
+
+const t = site.pages.contact.rappel;
+const c = t.champs;
+const encart = site.pages.contact.devisEncart;
+---
+
+<section id="rappel" aria-labelledby="rappel-titre" class="py-10 lg:py-14">
+	<div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_22rem] lg:gap-12">
+		<div>
+			<h2 id="rappel-titre" class="text-2xl sm:text-3xl">{t.titre}</h2>
+			<p class="mt-2 leading-relaxed">{t.intro}</p>
+			<p class="mt-2 text-sm">{t.mentionObligatoire}</p>
+
+			<form
+				action="https://api.web3forms.com/submit"
+				method="POST"
+				class="mt-5 grid gap-5 rounded-carte border border-bordure bg-surface p-5 sm:grid-cols-2 sm:p-8"
+			>
+				<ChampsWeb3Forms sujet={t.sujetEmail} expediteur={t.expediteur} redirection="/contact/merci" />
+
+				<ChampFormulaire id="rappel-nom" label={c.nom.label} erreur={c.nom.erreur}>
+					<input
+						id="rappel-nom"
+						name={c.nom.nomEnvoi}
+						type="text"
+						required
+						autocomplete="name"
+						aria-describedby={decrit('rappel-nom')}
+						class={classeControle}
+					/>
+				</ChampFormulaire>
+
+				<ChampFormulaire id="rappel-telephone" label={c.telephone.label} aide={c.telephone.aide} erreur={c.telephone.erreur}>
+					<input
+						id="rappel-telephone"
+						name={c.telephone.nomEnvoi}
+						type="tel"
+						required
+						autocomplete="tel"
+						pattern={motifTelephone}
+						aria-describedby={decrit('rappel-telephone', true)}
+						class={classeControle}
+					/>
+				</ChampFormulaire>
+
+				<ChampFormulaire id="rappel-creneau" label={c.creneau.label} erreur={c.creneau.erreur} class="sm:col-span-2">
+					<select id="rappel-creneau" name={c.creneau.nomEnvoi} required aria-describedby={decrit('rappel-creneau')} class={classeControle}>
+						<option value="" disabled selected>{c.creneau.choisir}</option>
+						{t.creneaux.map((creneau) => <option value={creneau}>{creneau}</option>)}
+					</select>
+				</ChampFormulaire>
+
+				<ChampFormulaire id="rappel-motif" label={c.motif.label} aide={c.motif.aide} obligatoire={false} class="sm:col-span-2">
+					<input
+						id="rappel-motif"
+						name={c.motif.nomEnvoi}
+						type="text"
+						maxlength={200}
+						aria-describedby="rappel-motif-aide"
+						class={classeControle}
+					/>
+				</ChampFormulaire>
+
+				<ChampConsentement id="rappel-consentement" {...c.consentement} class="sm:col-span-2" />
+
+				<div class="sm:col-span-2">
+					<button type="submit" class={classeBoutonEnvoi}>
+						<Icone nom="phone" class="size-5" />
+						{t.bouton}
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<aside aria-labelledby="devis-encart-titre" class="self-start rounded-carte fond-nuit p-5 sm:p-6">
+			<h2 id="devis-encart-titre" class="text-xl text-sur-nuit">{encart.titre}</h2>
+			<p class="mt-3 leading-relaxed text-sur-nuit/90">{encart.texte}</p>
+			<Bouton href={site.ui.ctaDevisHref} variante="clair" class="mt-4 w-full">
+				{encart.bouton}
+				<Icone nom="arrow-right" class="size-5" />
+			</Bouton>
+		</aside>
+	</div>
+</section>

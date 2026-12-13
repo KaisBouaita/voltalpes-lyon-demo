@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/accueil/Services.astro';
+import Arguments from '../components/sections/Arguments.astro';
+import Chiffres from '../components/accueil/Chiffres.astro';
+import Avis from '../components/sections/Avis.astro';
+import Zones from '../components/sections/Zones.astro';
+import CtaDevis from '../components/sections/CtaDevis.astro';
+import { donnees as site } from '../lib/site';
+---
+
+<Layout page="accueil" donneesStructurees>
+	<Hero photo={site.accueil.hero.photo} />
+	<Services />
+	<Arguments />
+	<Chiffres />
+	<Avis />
+	<Zones />
+	<CtaDevis />
+</Layout>

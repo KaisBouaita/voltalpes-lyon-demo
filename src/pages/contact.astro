@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Coordonnees from '../components/sections/Coordonnees.astro';
+import Carte from '../components/sections/Carte.astro';
+import FormulaireRappel from '../components/sections/FormulaireRappel.astro';
+import Zones from '../components/sections/Zones.astro';
+import { donnees as site } from '../lib/site';
+
+const t = site.pages.contact;
+---
+
+<Layout page="contact" donneesStructurees>
+	<Hero {...t.hero} />
+	<Coordonnees />
+	<Carte />
+	<FormulaireRappel />
+	<Zones titre={t.zones.titre} />
+</Layout>

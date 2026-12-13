@@ -1,0 +1,44 @@
+---
+import { donnees as site } from '../../lib/site';
+import Icone from '../Icone.astro';
+import { remplir } from '../../lib/jetons';
+import { filtrerParDependance } from '../../lib/site';
+
+interface Props {
+	titre?: string;
+	intro?: string;
+	items?: { titre: string; texte: string; icone: string; dependDe?: string[] }[];
+}
+
+const {
+	titre = site.accueil.arguments.titre,
+	intro = site.accueil.arguments.intro,
+	items = site.arguments,
+} = Astro.props;
+
+// Les arguments dont la donnée n'est pas publiée disparaissent ; sans argument, la section disparaît aussi
+const visibles = filtrerParDependance(items);
+---
+
+{visibles.length > 0 && (
+<section aria-labelledby="arguments-titre" class="bg-surface py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+		<div>
+			<h2 id="arguments-titre" class="text-2xl sm:text-3xl">{remplir(titre)}</h2>
+			<p class="mt-2 leading-relaxed">{intro}</p>
+		</div>
+
+		<ul class="mt-6 divide-y divide-bordure border-y border-bordure lg:mt-0">
+			{visibles.map((a) => (
+				<li class="flex gap-3 py-3 sm:gap-4">
+					<Icone nom={a.icone} class="mt-0.5 size-5 shrink-0 text-lien" />
+					<div class="flex-1 sm:grid sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-4">
+						<h3 class="text-base">{a.titre}</h3>
+						<p class="leading-relaxed">{a.texte}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+)}

@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TexteLegal from '../components/sections/TexteLegal.astro';
+import { donnees as site } from '../lib/site';
+---
+
+<Layout page="confidentialite">
+	<TexteLegal contenu={site.pages.confidentialite} />
+</Layout>

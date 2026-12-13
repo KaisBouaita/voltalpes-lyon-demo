@@ -1,0 +1,67 @@
+---
+/**
+ * Page de texte légal (mentions légales, confidentialité) : en-tête, avertissement « modèle à adapter », sections.
+ * Les jetons {nom}, {adresse}, {siret}… sont remplacés par les valeurs de site.json pour ne rien dupliquer
+ * (liste des jetons : src/lib/jetons.ts).
+ */
+import { remplir } from '../../lib/jetons';
+import Icone from '../Icone.astro';
+import { afficheEncartModele, afficheMentionsDemo } from '../../lib/site';
+
+/** `demo` : section réservée au mode démonstration */
+type Section = { titre: string; paragraphes?: string[]; liste?: string[]; demo?: boolean };
+
+interface Props {
+	contenu: {
+		surtitre: string;
+		titre: string;
+		intro: string;
+		avertissementTitre: string;
+		avertissementModele: string;
+		miseAJour: string;
+		sections: Section[];
+	};
+}
+
+const { contenu } = Astro.props;
+
+const sections = contenu.sections.filter((s) => afficheMentionsDemo || !s.demo);
+
+const idSection = (i: number) => `section-${i + 1}`;
+---
+
+<article aria-labelledby="legal-titre" class="mx-auto max-w-7xl px-4 py-10 lg:py-14">
+	<div class="max-w-3xl">
+	<header>
+		<p class="text-sm font-semibold tracking-wider text-lien uppercase">{contenu.surtitre}</p>
+		<h1 id="legal-titre" class="mt-3 text-4xl leading-tight text-balance">{contenu.titre}</h1>
+		<p class="mt-4 text-lg leading-relaxed">{remplir(contenu.intro)}</p>
+		<p class="mt-3 text-sm">{contenu.miseAJour}</p>
+	</header>
+
+	{afficheEncartModele && (
+	<aside
+		aria-labelledby="legal-avertissement"
+		class="mt-6 flex gap-4 rounded-carte border-2 border-nuit bg-surface p-5"
+	>
+		<Icone nom="document" class="mt-0.5 size-6 shrink-0 text-nuit" />
+		<div>
+			<h2 id="legal-avertissement" class="font-texte text-lg font-bold text-nuit">{contenu.avertissementTitre}</h2>
+			<p class="mt-2 leading-relaxed">{contenu.avertissementModele}</p>
+		</div>
+	</aside>
+	)}
+
+	{sections.map((section, i) => (
+		<section aria-labelledby={idSection(i)} class="mt-8 border-t border-bordure pt-5">
+			<h2 id={idSection(i)} class="text-xl sm:text-2xl">{section.titre}</h2>
+			{section.paragraphes?.map((p) => <p class="mt-4 leading-relaxed">{remplir(p)}</p>)}
+			{section.liste && (
+				<ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed marker:text-lien">
+					{section.liste.map((item) => <li>{remplir(item)}</li>)}
+				</ul>
+			)}
+		</section>
+	))}
+	</div>
+</article>

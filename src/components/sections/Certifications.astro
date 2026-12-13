@@ -1,0 +1,42 @@
+---
+import site, { certificationsPubliees } from '../../lib/site';
+import Icone from '../Icone.astro';
+
+interface Props {
+	titre: string;
+	intro: string;
+}
+
+const { titre, intro } = Astro.props;
+const { entreprise } = site;
+// Sans certification publiable, toute la section disparaît (son titre et son introduction en affirment)
+const certifications = certificationsPubliees();
+---
+
+{certifications.length > 0 && (
+<section aria-labelledby="certifications-titre" class="py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4">
+		<div class="max-w-2xl">
+			<h2 id="certifications-titre" class="text-2xl sm:text-3xl">{titre}</h2>
+			<p class="mt-2 leading-relaxed">{intro}</p>
+		</div>
+
+		<ul class="mt-6 grid gap-x-10 border-t-2 border-nuit md:grid-cols-2">
+			{certifications.map((c) => (
+				<li class="flex gap-3 border-b border-bordure py-3">
+					<Icone nom="badge" class="mt-0.5 size-5 shrink-0 text-lien" />
+					<div>
+						<h3 class="text-base">{c.nom}</h3>
+						{c.description && <p class="text-sm leading-relaxed">{c.description}</p>}
+					</div>
+				</li>
+			))}
+		</ul>
+
+		<p class="mt-4 flex items-center gap-3 font-semibold text-nuit">
+			<Icone nom="shield" class="size-5 shrink-0 text-lien" />
+			{entreprise.assurances}
+		</p>
+	</div>
+</section>
+)}

@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import FormulaireDevis from '../components/sections/FormulaireDevis.astro';
+import { donnees as site } from '../lib/site';
+
+const t = site.pages.devis;
+const ancre = 'formulaire-devis';
+---
+
+<Layout page="devis">
+	<Hero {...t.hero} ctaHref={`#${ancre}`} />
+	<FormulaireDevis id={ancre} />
+</Layout>

@@ -1,0 +1,51 @@
+---
+/**
+ * Image à ratio fixe. Si le fichier n'existe pas encore dans `public/`,
+ * affiche à sa place un aplat gris neutre de même ratio (mode démo seulement ; en production : rien, les parents
+ * choisissent une mise en page sans image via `imagePresente`).
+ * Pour passer aux vraies photos : déposer le fichier au chemin indiqué, sans toucher au code.
+ */
+import { donnees as site } from '../lib/site';
+import { modeDemo } from '../lib/site';
+import { photoDisponible } from '../lib/photo';
+
+interface Props {
+	/** Chemin public de l'image, ex. /images/photos/accueil-hero.jpg */
+	src: string;
+	alt: string;
+	/** Classe Tailwind de ratio */
+	ratio?: string;
+	/** Image visible dès l'arrivée sur la page (héros) : pas de chargement différé */
+	prioritaire?: boolean;
+	class?: string;
+}
+
+const { src, alt, ratio = 'aspect-[4/3]', prioritaire = false, class: classe } = Astro.props;
+const disponible = photoDisponible(src);
+// Variante 640 px (fichier `nom-640.jpg` à côté de la photo, optionnelle) : évite de charger 1280 px sur mobile
+const petite = src.replace(/\.jpg$/, "-640.jpg");
+const srcset = src.startsWith("/images/photos/") && petite !== src && photoDisponible(petite) ? `${petite} 640w, ${src} 1280w` : undefined;
+// width/height suivent le ratio réel (aspect-[L/H]) pour réserver la place avant chargement (CLS)
+const [, l, h] = /aspect-\[(\d+)\/(\d+)\]/.exec(ratio) ?? [];
+const largeur = 800;
+const hauteur = l && h ? Math.round((largeur * Number(h)) / Number(l)) : 600;
+---
+
+{disponible ? (
+	<img
+		src={src}
+		srcset={srcset}
+		sizes={srcset ? "(min-width: 1024px) 50vw, 100vw" : undefined}
+		alt={alt}
+		width={largeur}
+		height={hauteur}
+		loading={prioritaire ? 'eager' : 'lazy'}
+		fetchpriority={prioritaire ? 'high' : undefined}
+		decoding="async"
+		class:list={['w-full object-cover', ratio, classe]}
+	/>
+) : modeDemo ? (
+	<div aria-hidden="true" class:list={['flex w-full items-end bg-emplacement p-3', ratio, classe]}>
+		<span class="text-sm font-medium text-texte">{site.ui.photoAVenir}</span>
+	</div>
+) : null}

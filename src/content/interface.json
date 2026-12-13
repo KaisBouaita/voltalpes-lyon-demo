@@ -1,0 +1,77 @@
+{
+  "navigation": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "L'entreprise",
+      "href": "/entreprise"
+    },
+    {
+      "label": "Électricité",
+      "href": "/electricite"
+    },
+    {
+      "label": "Bornes & domotique",
+      "href": "/bornes-domotique"
+    },
+    {
+      "label": "Réalisations",
+      "href": "/realisations",
+      "condition": "realisations"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "ui": {
+    "lienEvitement": "Aller au contenu",
+    "bandeauUrgence": "Dépannage électrique 7j/7 :",
+    "bandeauUrgenceCourt": "Dépannage 7j/7 :",
+    "ctaDevis": "Devis gratuit",
+    "photoAVenir": "Photo à venir",
+    "ctaDevisHref": "/devis",
+    "ctaAppeler": "Appeler",
+    "menu": "Menu",
+    "navPrincipale": "Navigation principale",
+    "footer": {
+      "titreNavigation": "Navigation",
+      "titreContact": "Nous joindre",
+      "titreHoraires": "Horaires",
+      "titreZones": "Zones d'intervention",
+      "droits": "Tous droits réservés.",
+      "titreLiensLegaux": "Informations légales",
+      "liensLegaux": [
+        {
+          "label": "Mentions légales",
+          "href": "/mentions-legales"
+        },
+        {
+          "label": "Politique de confidentialité",
+          "href": "/confidentialite"
+        }
+      ]
+    }
+  },
+  "partage": {
+    "twitterCard": "summary_large_image"
+  },
+  "pages": {
+    "contact": {
+      "carte": {
+        "attribution": "Fond de carte © les contributeurs OpenStreetMap",
+        "attributionHref": "https://www.openstreetmap.org/copyright"
+      }
+    },
+    "confidentialite": {
+      "avertissementTitre": "Modèle à adapter pour un vrai client",
+      "avertissementModele": "Ce texte est un modèle générique rédigé pour un site de démonstration. Il n'a pas valeur de conseil juridique : avant toute mise en ligne pour une entreprise réelle, faites-le vérifier et complétez chaque mention entre crochets."
+    },
+    "mentionsLegales": {
+      "avertissementTitre": "Modèle à adapter pour un vrai client",
+      "avertissementModele": "Ce texte est un modèle générique rédigé pour un site de démonstration : l'entreprise, ses coordonnées et ses numéros d'immatriculation sont fictifs. Avant toute mise en ligne pour une entreprise réelle, remplacez chaque information et complétez chaque mention entre crochets."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+---
+/**
+ * Enveloppe d'un champ de formulaire : libellé, aide, contrôle (slot) et message d'erreur.
+ * Le contrôle passé en slot doit porter la classe `peer` et `aria-describedby` = `${id}-aide ${id}-erreur`.
+ * L'erreur s'affiche sans JS via :user-invalid (uniquement après interaction de l'utilisateur).
+ * Champ facultatif (`obligatoire={false}`) : pas d'astérisque, message d'erreur optionnel.
+ */
+interface Props {
+	id: string;
+	label: string;
+	aide?: string;
+	erreur?: string;
+	obligatoire?: boolean;
+	class?: string;
+}
+
+const { id, label, aide, erreur, obligatoire = true, class: classe } = Astro.props;
+---
+
+<div class:list={['flex flex-col', classe]}>
+	<label for={id} class="font-semibold text-nuit">
+		{label}{obligatoire && <> <span aria-hidden="true" class="text-erreur">*</span></>}
+	</label>
+	{aide && <p id={`${id}-aide`} class="mt-1 text-sm">{aide}</p>}
+	<div class="mt-2 flex flex-col">
+		<slot />
+		{erreur && (
+			<p id={`${id}-erreur`} class="mt-2 hidden items-start gap-1.5 text-sm font-medium text-erreur peer-user-invalid:flex">
+				<span aria-hidden="true" class="font-bold">!</span>
+				{erreur}
+			</p>
+		)}
+	</div>
+</div>

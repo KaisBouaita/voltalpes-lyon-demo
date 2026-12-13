@@ -1,0 +1,34 @@
+---
+/**
+ * Lien stylé en bouton.
+ * - primaire : orange « appel », texte nuit — réservé au devis, à l'appel et à l'envoi
+ * - plein : fond nuit
+ * - secondaire : contour nuit, pour fond clair
+ * - clair : contour blanc, pour fond sombre
+ */
+interface Props {
+	href: string;
+	variante?: 'primaire' | 'plein' | 'secondaire' | 'clair';
+	class?: string;
+}
+
+const { href, variante = 'primaire', class: classe } = Astro.props;
+
+const styles = {
+	primaire: 'bg-appel text-appel-texte hover:bg-appel-survol',
+	plein: 'bg-nuit text-sur-nuit hover:bg-lien',
+	secondaire: 'border-2 border-nuit text-nuit hover:bg-nuit hover:text-sur-nuit',
+	clair: 'border-2 border-sur-nuit text-sur-nuit hover:bg-sur-nuit hover:text-nuit',
+};
+---
+
+<a
+	href={href}
+	class:list={[
+		'inline-flex min-h-12 items-center justify-center gap-2 rounded-bouton px-6 py-3 text-base font-semibold transition-colors',
+		styles[variante],
+		classe,
+	]}
+>
+	<slot />
+</a>

@@ -1,0 +1,70 @@
+---
+import { donnees as site } from '../../lib/site';
+import EmplacementImage from '../EmplacementImage.astro';
+import Icone from '../Icone.astro';
+import { texteSelonDependance } from '../../lib/site';
+import { imagePresente } from '../../lib/photo';
+
+const { services, accueil } = site;
+const t = accueil.services;
+
+interface Famille {
+	/** Identifiant d'ancre ; sert aussi de clé dans accueil.services.photos */
+	ancre: string;
+	/** Slug de la page du service (URL = /slug) */
+	slug: string;
+	titre: string;
+	intro: string;
+	dependDe?: string[];
+	introRepli?: string;
+	items: {
+		slug: string;
+		titre: string;
+		description: string;
+		icone: string;
+		dependDe?: string[];
+		descriptionRepli?: string;
+	}[];
+}
+
+const photos: Record<string, { src: string; alt: string }> = t.photos;
+// Ordre d'affichage = ordre des clés de services dans site.json
+const familles: Famille[] = Object.values(services);
+---
+
+<section aria-labelledby="services-titre" class="bg-fond py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4">
+		<div class="max-w-2xl">
+			<h2 id="services-titre" class="text-2xl sm:text-3xl">{t.titre}</h2>
+			<p class="mt-2 leading-relaxed">{t.intro}</p>
+		</div>
+
+		<div class="mt-6 grid gap-10 lg:grid-cols-2">
+			{familles.map((f) => (
+				<article aria-labelledby={`service-${f.ancre}`} class="flex flex-col">
+					{imagePresente(photos[f.ancre].src) && <EmplacementImage {...photos[f.ancre]} ratio="aspect-[2/1]" class="rounded-carte" />}
+					<h3 id={`service-${f.ancre}`} class:list={['text-xl', imagePresente(photos[f.ancre].src) && 'mt-4']}>{f.titre}</h3>
+					<p class="mt-1 leading-relaxed">{texteSelonDependance(f.intro, f.dependDe, f.introRepli)}</p>
+					<ul class="mt-4 flex-1 divide-y divide-bordure border-t-2 border-nuit">
+						{f.items.map((item) => (
+							<li class="flex gap-3 py-3">
+								<Icone nom={item.icone} class="mt-0.5 size-5 shrink-0 text-lien" />
+								<div>
+									<p class="font-semibold text-nuit">{item.titre}</p>
+									<p class="text-sm leading-relaxed">{texteSelonDependance(item.description, item.dependDe, item.descriptionRepli)}</p>
+								</div>
+							</li>
+						))}
+					</ul>
+					<a
+						href={`/${f.slug}`}
+						class="inline-flex min-h-11 items-center gap-2 self-start font-semibold text-lien underline-offset-4 hover:underline"
+					>
+						{t.lienVoir}<span class="sr-only"> : {f.titre}</span>
+						<Icone nom="arrow-right" class="size-5" />
+					</a>
+				</article>
+			))}
+		</div>
+	</div>
+</section>

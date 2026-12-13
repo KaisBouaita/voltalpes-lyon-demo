@@ -1,0 +1,132 @@
+---
+/**
+ * Formulaire de demande de devis envoyé à Web3Forms (POST, sans JavaScript).
+ * - Champs cachés Web3Forms (clé, redirection vers /devis/merci, honeypot) : ChampsWeb3Forms.astro.
+ * - Validation native du navigateur + messages clairs affichés via :user-invalid.
+ * - Listes facultatives : l'option d'invite reste `disabled selected`, ainsi rien n'est envoyé si on ne choisit pas.
+ */
+import { donnees as site } from '../../lib/site';
+import ChampFormulaire from '../ChampFormulaire.astro';
+import ChampConsentement from '../ChampConsentement.astro';
+import ChampsWeb3Forms from '../ChampsWeb3Forms.astro';
+import Icone from '../Icone.astro';
+import { urgencePubliee } from '../../lib/site';
+import { motifTelephone, decrit, classeControle, classeBoutonEnvoi } from '../../lib/formulaire';
+
+interface Props {
+	/** id de la section (cible de l'ancre du bouton du hero) */
+	id?: string;
+}
+
+const { id = 'formulaire-devis' } = Astro.props;
+const t = site.pages.devis.formulaire;
+const c = t.champs;
+const { typesProjet } = site.devis;
+/** L'option d'urgence n'existe que si l'urgence est publiée */
+const delais = [...(urgencePubliee ? [site.devis.delaiUrgence] : []), ...site.devis.delais];
+---
+
+<section id={id} aria-labelledby={`${id}-titre`} class="bg-fond py-10 lg:py-14">
+	<div class="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
+		<div class="lg:sticky lg:top-36 lg:self-start">
+			<h2 id={`${id}-titre`} class="text-2xl sm:text-3xl">{t.titre}</h2>
+			<p class="mt-2 leading-relaxed">{t.intro}</p>
+			<p class="mt-2 text-sm">{t.mentionObligatoire}</p>
+		</div>
+
+		<form
+			action="https://api.web3forms.com/submit"
+			method="POST"
+			class="mt-6 grid gap-5 rounded-carte border border-bordure bg-surface p-5 sm:grid-cols-2 sm:p-8 lg:mt-0"
+		>
+			<ChampsWeb3Forms sujet={t.sujetEmail} expediteur={t.expediteur} redirection="/devis/merci" />
+
+			<ChampFormulaire id="nom" label={c.nom.label} erreur={c.nom.erreur}>
+				<input
+					id="nom"
+					name={c.nom.nomEnvoi}
+					type="text"
+					required
+					autocomplete="name"
+					aria-describedby={decrit('nom')}
+					class={classeControle}
+				/>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="telephone" label={c.telephone.label} aide={c.telephone.aide} erreur={c.telephone.erreur}>
+				<input
+					id="telephone"
+					name={c.telephone.nomEnvoi}
+					type="tel"
+					required
+					autocomplete="tel"
+					pattern={motifTelephone}
+					aria-describedby={decrit('telephone', true)}
+					class={classeControle}
+				/>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="email" label={c.email.label} aide={c.email.aide} erreur={c.email.erreur}>
+				<input
+					id="email"
+					name="email"
+					type="email"
+					required
+					autocomplete="email"
+					aria-describedby={decrit('email', true)}
+					class={classeControle}
+				/>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="code_postal" label={c.codePostal.label} aide={c.codePostal.aide} erreur={c.codePostal.erreur} obligatoire={false}>
+				<input
+					id="code_postal"
+					name={c.codePostal.nomEnvoi}
+					type="text"
+					inputmode="numeric"
+					minlength={5}
+					maxlength={5}
+					pattern="\d{5}"
+					autocomplete="postal-code"
+					aria-describedby={decrit('code_postal', true)}
+					class={classeControle}
+				/>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="type_projet" label={c.typeProjet.label} aide={c.typeProjet.aide} obligatoire={false}>
+				<select id="type_projet" name={c.typeProjet.nomEnvoi} aria-describedby="type_projet-aide" class={classeControle}>
+					<option value="" disabled selected>{c.typeProjet.choisir}</option>
+					{typesProjet.map((type) => <option value={type}>{type}</option>)}
+				</select>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="delai" label={c.delai.label} aide={c.delai.aide} obligatoire={false}>
+				<select id="delai" name={c.delai.nomEnvoi} aria-describedby="delai-aide" class={classeControle}>
+					<option value="" disabled selected>{c.delai.choisir}</option>
+					{delais.map((delai) => <option value={delai}>{delai}</option>)}
+				</select>
+			</ChampFormulaire>
+
+			<ChampFormulaire id="message" label={c.message.label} aide={c.message.aide} erreur={c.message.erreur} class="sm:col-span-2">
+				<textarea
+					id="message"
+					name={c.message.nomEnvoi}
+					rows="6"
+					required
+					minlength={20}
+					aria-describedby={decrit('message', true)}
+					class={classeControle}
+				></textarea>
+			</ChampFormulaire>
+
+			<ChampConsentement {...c.consentement} class="sm:col-span-2" />
+
+			<div class="sm:col-span-2">
+				<button type="submit" class={classeBoutonEnvoi}>
+					{t.bouton}
+					<Icone nom="arrow-right" class="size-5" />
+				</button>
+			</div>
+		</form>
+	</div>
+</section>

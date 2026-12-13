@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Galerie from '../components/sections/Galerie.astro';
+import Avis from '../components/sections/Avis.astro';
+import CtaDevis from '../components/sections/CtaDevis.astro';
+import { donnees as site } from '../lib/site';
+import { pageRealisationsActive } from '../lib/navigation';
+
+/**
+ * Route dynamique à un seul chemin possible (/realisations) : la page n'est générée que si
+ * `pageRealisationsActive` (démo, ou au moins 3 réalisations avec photo réelle).
+ */
+export const getStaticPaths = (() =>
+	pageRealisationsActive ? [{ params: { realisations: 'realisations' } }] : []) satisfies GetStaticPaths;
+
+const t = site.pages.realisations;
+---
+
+<Layout page="realisations">
+	<Hero {...t.hero} />
+	<Galerie {...t.galerie} items={site.realisations} />
+	<Avis {...t.avis} />
+	<CtaDevis {...t.ctaFinal} />
+</Layout>

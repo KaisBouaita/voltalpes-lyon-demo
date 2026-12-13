@@ -1,0 +1,66 @@
+---
+import { donnees as site } from '../../lib/site';
+import Icone from '../Icone.astro';
+import { remplir } from '../../lib/jetons';
+import { urgencePubliee } from '../../lib/site';
+
+const { zones, accueil } = site;
+const t = accueil.zones;
+
+interface Props {
+	titre?: string;
+}
+
+const { titre = t.titre } = Astro.props;
+---
+
+<section aria-labelledby="zones-titre" class="bg-surface py-10 lg:py-14">
+	<div class="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_22rem] lg:gap-12">
+		<div>
+			<h2 id="zones-titre" class="text-2xl sm:text-3xl">{titre}</h2>
+			<p class="mt-2 leading-relaxed">{zones.intro}</p>
+
+			<h3 class="mt-5 flex items-center gap-2 text-lg">
+				<Icone nom="map-pin" class="size-5 text-lien" />
+				{remplir(site.ui.footer.zonesMarseille)}
+			</h3>
+			<ul class="mt-3 flex flex-wrap gap-2">
+				{zones.marseille.map((arr) => (
+					<li class="min-w-12 rounded-puce border border-bordure bg-fond px-3 py-1.5 text-center text-sm font-medium text-nuit">{arr}</li>
+				))}
+			</ul>
+
+			<h3 class="mt-5 flex items-center gap-2 text-lg">
+				<Icone nom="map-pin" class="size-5 text-lien" />
+				{t.titreCommunes}
+			</h3>
+			<ul class="mt-3 flex flex-wrap gap-2">
+				{zones.communes.map((c) => (
+					<li class="rounded-puce border border-bordure bg-fond px-4 py-1.5 text-sm font-medium text-nuit">{c}</li>
+				))}
+			</ul>
+		</div>
+
+		<aside aria-labelledby="zones-delais" class="self-start">
+			<h3 id="zones-delais" class="text-lg">{t.titreDelais}</h3>
+			<dl class="mt-3 divide-y divide-bordure border-t-2 border-nuit">
+				{urgencePubliee && (
+					<div class="py-3">
+						<dt class="flex items-center gap-2 font-semibold text-nuit">
+							<Icone nom="clock" class="size-5 text-lien" />
+							{t.libelleUrgence}
+						</dt>
+						<dd class="mt-1">{zones.delais.urgence}</dd>
+					</div>
+				)}
+				<div class="py-3">
+					<dt class="flex items-center gap-2 font-semibold text-nuit">
+						<Icone nom="document" class="size-5 text-lien" />
+						{t.libelleDevis}
+					</dt>
+					<dd class="mt-1">{zones.delais.devis}</dd>
+				</div>
+			</dl>
+		</aside>
+	</div>
+</section>

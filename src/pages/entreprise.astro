@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Histoire from '../components/sections/Histoire.astro';
+import Chiffres from '../components/accueil/Chiffres.astro';
+import Arguments from '../components/sections/Arguments.astro';
+import Certifications from '../components/sections/Certifications.astro';
+import Zones from '../components/sections/Zones.astro';
+import CtaDevis from '../components/sections/CtaDevis.astro';
+import { donnees as site } from '../lib/site';
+import { texteSelonDependance } from '../lib/site';
+import { remplir } from '../lib/jetons';
+
+const t = site.pages.entreprise;
+---
+
+<Layout page="entreprise">
+	<Hero {...t.hero} accroche={remplir(texteSelonDependance(t.hero.accroche, t.hero.dependDe, t.hero.accrocheRepli))} />
+	<Histoire {...t.histoire} />
+	<Chiffres />
+	<Arguments {...t.valeurs} items={site.entreprise.valeurs} />
+	<Certifications {...t.certifications} />
+	<Zones {...t.zones} />
+	<CtaDevis {...t.ctaFinal} />
+</Layout>
