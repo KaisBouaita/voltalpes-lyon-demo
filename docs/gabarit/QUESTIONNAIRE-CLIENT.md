@@ -241,7 +241,7 @@ réalisations ayant une vraie photo du client** (D11, `SEUIL_REALISATIONS`).
 | # | Question | Clé | O/F | Si absent | Justificatif |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 12.1 | Logo (fichier vectoriel SVG si possible ; sinon PNG d'au moins 512 px de haut) | `identite.logo` ✚ (`src`, `srcSurFonce?`, `alt`) | F | Nom en texte | Fichier source |
-| 12.2 | Couleurs habituelles (véhicules, cartes de visite) | `identite.couleurs` ✚ | F | Charte neutre du gabarit ; toute couleur est contrôlée AA, sinon ajustée et signalée | — |
+| 12.2 | Couleurs habituelles (véhicules, cartes de visite, logo). **Si le client a un logo ou une couleur, elle prime** : on part du preset le plus proche et on la reprend en `theme.surcharges` | `theme.id` + `theme.surcharges` (`client.json`) ; `identite.couleurs` ✚ | F | Preset de `themes.json` choisi selon le métier et la région ; toute couleur est contrôlée AA (texte ≥ 4,5:1, éléments graphiques ≥ 3:1), sinon ajustée et signalée | — |
 | 12.3 | Préférence de police (parmi 3 propositions) | `identite.polices` ✚ | F | Archivo / Inter | — |
 | 12.4 | Image de partage (1200 × 630 exactement) ou accord pour la générer à partir du logo | `partage.image` ✓, `partage.imageAlt` ✓ | F | Balises `og:image` non émises | Auteur, droits |
 | 12.5 | Ton souhaité : sobre et technique, chaleureux et proche, haut de gamme… ; mots à éviter ou à utiliser ; sites que vous aimez ou non | (tous les textes, charte) | F | Ton neutre, vouvoiement (règle du gabarit) | — |

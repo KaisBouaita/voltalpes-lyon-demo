@@ -3,6 +3,7 @@
 // Usage : npm run build puis npm run controle [-- --mode=demo|production] [-- --dir=dist]
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { verifier } from './contrastes-theme.mjs';
 
 const args = Object.fromEntries(
   process.argv.slice(2).filter((a) => a.startsWith('--')).map((a) => {
@@ -281,6 +282,38 @@ for (const s of sitemaps) {
 }
 if (mode === 'production' && sitemaps.length === 0) echec('sitemap', 'aucun sitemap en production');
 
+// Thème actif : contrastes des paires texte/fond (jetons injectés par Layout.astro dans <style data-theme>)
+let themeNote = '';
+if (existsSync(accueil)) {
+  const m = readFileSync(accueil, 'utf8').match(/<style data-theme="([^"]+)">:root:root\{([^}]*)\}<\/style>/);
+  if (!m) echec('theme', 'bloc <style data-theme> absent de la page d\'accueil');
+  else {
+    const jetons = Object.fromEntries(m[2].split(';').filter(Boolean).map((d) => {
+      const [k, v] = d.split(':');
+      return [k.replace('--color-', ''), v];
+    }));
+    for (const r of verifier(jetons)) {
+      if (Number.isNaN(r.r)) echec('theme', `thème « ${m[1]} » : jeton manquant pour ${r.fg}/${r.bg}`);
+      else if (!r.ok) echec('theme', `thème « ${m[1]} » : contraste ${r.fg} / ${r.bg} = ${r.r.toFixed(2)}:1 < ${r.min}:1 (${r.desc})`);
+    }
+    themeNote = `, thème « ${m[1]} »`;
+  }
+}
+
+// Cohérence source : les valeurs de repli de global.css (@theme) = preset par défaut de themes.json
+if (existsSync('src/styles/global.css') && existsSync('src/content/themes.json')) {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  const th = JSON.parse(readFileSync('src/content/themes.json', 'utf8'));
+  const defaut = th.themes.find((t) => t.id === th.defaut);
+  if (!defaut) echec('themes.json', `thème par défaut « ${th.defaut} » introuvable`);
+  else
+    for (const [cle, val] of Object.entries(defaut.jetons)) {
+      const m = css.match(new RegExp('--color-' + cle + ':\\s*(#[0-9a-fA-F]{6})'));
+      if (!m || m[1].toLowerCase() !== val.toLowerCase())
+        echec('themes.json', `jeton « ${cle} » : global.css (${m ? m[1] : 'absent'}) ≠ preset par défaut (${val})`);
+    }
+}
+
 // Rapport
 console.log(`Contrôle de « ${racine}/ » en mode ${mode}${args.mode ? '' : ' (détecté)'}\n`);
 if (echecs.size) {
@@ -298,7 +331,7 @@ if (avertissements.length) {
 }
 const nbEchecs = [...echecs.values()].reduce((n, m) => n + m.length, 0);
 console.log(
-  `Résumé : ${pagesHtml.length} pages contrôlées, ${nbUrls} URL de sitemap, ${nbEchecs} échec(s), ${avertissements.length} avertissement(s).`,
+  `Résumé : ${pagesHtml.length} pages contrôlées, ${nbUrls} URL de sitemap${themeNote}, ${nbEchecs} échec(s), ${avertissements.length} avertissement(s).`,
 );
 console.log(nbEchecs ? '✗ Contrôle en échec.' : '✓ Contrôle réussi.');
 process.exit(nbEchecs ? 1 : 0);

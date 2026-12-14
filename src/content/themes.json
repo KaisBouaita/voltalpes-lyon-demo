@@ -1,0 +1,66 @@
+{
+  "_avertissement": "Presets de palette (données, pas de logique). Chaque jeton correspond à --color-<jeton> dans src/styles/global.css ; la palette par défaut de global.css = « cote-marine ». Contrastes vérifiés par npm run controle (texte ≥ 4,5:1, éléments graphiques ≥ 3:1). Voir docs/gabarit/NOUVEAU-CLIENT.md § Palette.",
+  "defaut": "cote-marine",
+  "themes": [
+    {
+      "id": "cote-marine",
+      "nom": "Côte marine",
+      "usage": "Littoral, Méditerranée, eau : plomberie, chauffage, climatisation à Marseille. Palette d'origine d'AquaTherm.",
+      "jetons": {
+        "fond": "#ffffff", "surface": "#f1f4f6", "nuit": "#0f2a3d", "emplacement": "#e4e4e4",
+        "bordure": "#d5dce2", "bordure-champ": "#6b7885",
+        "texte": "#3d4a56", "texte-doux": "#56636f", "sur-nuit": "#ffffff", "lien": "#1b5e8a",
+        "appel": "#ff6a13", "appel-survol": "#ff8438", "appel-texte": "#0f2a3d",
+        "erreur": "#b00020", "focus": "#1b5e8a", "focus-sur-nuit": "#ff6a13"
+      }
+    },
+    {
+      "id": "alpes-electrique",
+      "nom": "Alpes électrique",
+      "usage": "Montagne, résineux, technique : électricité, domotique, dépannage (Lyon, Alpes). Anthracite, vert sapin, bouton jaune électrique.",
+      "jetons": {
+        "fond": "#ffffff", "surface": "#f1f4f3", "nuit": "#1f2428", "emplacement": "#e4e4e4",
+        "bordure": "#d6dcd9", "bordure-champ": "#6a7671",
+        "texte": "#394540", "texte-doux": "#535f5a", "sur-nuit": "#ffffff", "lien": "#1f5a43",
+        "appel": "#ffd60a", "appel-survol": "#ffe14d", "appel-texte": "#1f2428",
+        "erreur": "#b00020", "focus": "#1f5a43", "focus-sur-nuit": "#ffd60a"
+      }
+    },
+    {
+      "id": "terre-provence",
+      "nom": "Terre de Provence",
+      "usage": "Sud, tuiles, pierre sèche : couverture, maçonnerie, rénovation (Provence, Occitanie). Terre cuite, bouton ocre.",
+      "jetons": {
+        "fond": "#ffffff", "surface": "#f6f1ea", "nuit": "#3b2a20", "emplacement": "#e6e1da",
+        "bordure": "#e0d6ca", "bordure-champ": "#7a6b5f",
+        "texte": "#4a3f38", "texte-doux": "#655a52", "sur-nuit": "#ffffff", "lien": "#9a4a1f",
+        "appel": "#f0a830", "appel-survol": "#f5bb55", "appel-texte": "#3b2a20",
+        "erreur": "#b00020", "focus": "#9a4a1f", "focus-sur-nuit": "#f0a830"
+      }
+    },
+    {
+      "id": "ardoise-nord",
+      "nom": "Ardoise du Nord",
+      "usage": "Nord, climat frais, bâti ancien : chauffage, isolation, ramonage (Hauts-de-France, Normandie, Est). Gris ardoise, bleu froid.",
+      "jetons": {
+        "fond": "#ffffff", "surface": "#f0f2f5", "nuit": "#26323d", "emplacement": "#e4e4e4",
+        "bordure": "#d3d9e0", "bordure-champ": "#697684",
+        "texte": "#3a4552", "texte-doux": "#55616e", "sur-nuit": "#ffffff", "lien": "#2c5f8f",
+        "appel": "#6ec1e4", "appel-survol": "#8bcdea", "appel-texte": "#1e2a35",
+        "erreur": "#b00020", "focus": "#2c5f8f", "focus-sur-nuit": "#6ec1e4"
+      }
+    },
+    {
+      "id": "foret-rurale",
+      "nom": "Forêt rurale",
+      "usage": "Campagne, bois, nature : paysagisme, menuiserie, chauffage bois, artisans en zone rurale. Vert profond, bouton orange.",
+      "jetons": {
+        "fond": "#ffffff", "surface": "#f1f5f1", "nuit": "#14352a", "emplacement": "#e4e4e4",
+        "bordure": "#d5ddd6", "bordure-champ": "#68786d",
+        "texte": "#38453d", "texte-doux": "#526058", "sur-nuit": "#ffffff", "lien": "#1d6a47",
+        "appel": "#f28c28", "appel-survol": "#f5a04d", "appel-texte": "#14352a",
+        "erreur": "#b00020", "focus": "#1d6a47", "focus-sur-nuit": "#f28c28"
+      }
+    }
+  ]
+}

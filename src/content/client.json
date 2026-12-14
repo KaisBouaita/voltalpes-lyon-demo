@@ -1,5 +1,8 @@
 {
   "_avertissement": "Contenu entièrement fictif (démonstration d'un site d'électricien). Avis, chiffres et certifications à remplacer par des données réelles et vérifiables avant toute utilisation pour un vrai client.",
+  "theme": {
+    "id": "alpes-electrique"
+  },
   "entreprise": {
     "nom": "VoltAlpes Lyon",
     "nomAffiche": {

@@ -6,6 +6,7 @@ import DonneesStructurees from '../components/DonneesStructurees.astro';
 import { donnees as site } from '../lib/site';
 import { texteSelonDependance } from '../lib/site';
 import { remplir } from '../lib/jetons';
+import { cssTheme, themeId } from '../lib/theme';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PUBLIC_SITE_MODE } from 'astro:env/server';
@@ -52,6 +53,7 @@ const imagePartage = existsSync(join(process.cwd(), 'public', partage.image))
 		<meta name="description" content={description} />
 		{robots && <meta name="robots" content={robots} />}
 		{!noindex && <link rel="canonical" href={urlCanonique} />}
+		<style set:html={cssTheme} data-theme={themeId}></style>
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
 		<!-- Open Graph -->

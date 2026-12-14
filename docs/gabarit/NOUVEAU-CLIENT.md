@@ -119,8 +119,8 @@ En suivant `GENERIQUE-VS-CLIENT.md` § 1, clé par clé :
     `pages.contact.carte.image` n'existe pas dans `public/`. Supprimer l'image d'AquaTherm
     (`public/images/carte/plan-acces.webp`) tant que le plan du client n'est pas généré (§ 8).
   - Icônes : `bolt`, `plug` et `car` existent dans `Icone.astro` ; en ajouter d'autres au besoin.
-  - **Reste manuel** (non automatisable proprement) : remplacer `public/favicon.svg` (goutte AquaTherm,
-    couleurs en dur) ; renommer `name` dans `package.json` et `wrangler.jsonc` (nom du projet
+  - **Reste manuel** (non automatisable proprement) : redessiner le pictogramme de `src/pages/favicon.svg.ts` (goutte AquaTherm ; couleurs
+    issues du thème) ; renommer `name` dans `package.json` et `wrangler.jsonc` (nom du projet
     Cloudflare : à garder identique à celui créé au § 11) ; type schema.org (`schema`, `Plumber`) et
     `pages.realisations.categories`.
   - Puis `npm run check` et `npm run build`.
@@ -129,11 +129,26 @@ En suivant `GENERIQUE-VS-CLIENT.md` § 1, clé par clé :
 
 ## 6. Charte graphique — 1 à 2 h
 
-1. Modifier uniquement les **valeurs** du bloc `@theme` de `src/styles/global.css` (jamais les noms).
-2. Contrôler les contrastes AA de chaque couple (texte/fond, lien, `appel` / `appel-texte`, focus
-   sur fond clair et sur `nuit`, erreur).
-3. Refaire `public/favicon.svg` (couleurs en dur).
-4. Changement de police : nouveau paquet `@fontsource-variable/*` → installation à décider.
+La palette est pilotée par les données : `theme.id` dans `client.json` choisit un preset de
+`src/content/themes.json`, injecté en variables CSS par `Layout.astro` (`src/lib/theme.ts`). Le favicon
+(`src/pages/favicon.svg.ts`) en reprend les couleurs : plus rien à refaire à la main.
+
+1. **Choisir le preset** selon le métier et la région (champ `usage` de chaque preset) : `cote-marine`
+   (littoral, défaut), `alpes-electrique` (montagne, électricité), `terre-provence` (sud, terre cuite),
+   `ardoise-nord` (nord, gris ardoise), `foret-rurale` (campagne, vert profond). Renseigner
+   `"theme": { "id": "…" }` dans `client.json`.
+2. **Le client a un logo ou une couleur : elle prime.** Partir du preset le plus proche, puis surcharger
+   les jetons voulus : `"theme": { "id": "…", "surcharges": { "lien": "#…", "nuit": "#…" } }`
+   (mêmes noms de jetons, couleur `#rrggbb`). Redessiner le favicon seulement si le pictogramme change.
+3. **Ajouter une palette** : copier un preset dans `themes.json` (`id` en minuscules et tirets, `nom`,
+   `usage`, les 16 jetons), puis `npm run build` et `npm run controle`. Les noms de jetons ne changent
+   jamais. La palette par défaut de `global.css` doit rester identique à `cote-marine` (vérifié par le contrôle).
+4. **Règles de contraste** (calculées par `npm run controle` sur le thème actif ; échec sinon) : ratio ≥ 4,5:1 pour
+   `texte`, `texte-doux`, `nuit` (titres), `lien`, `erreur` sur `fond` et `surface`, `sur-nuit` sur `nuit`,
+   `appel-texte` sur `appel` et `appel-survol` ; ratio ≥ 3:1 pour les éléments graphiques : `focus` sur `fond` et
+   `surface`, `focus-sur-nuit` sur `nuit`, `bordure-champ` sur `fond` et `surface`. Règle de charte : `appel`
+   uniquement en fond de bouton avec `appel-texte` foncé, jamais en texte ni en icône sur fond clair.
+5. Changement de police : nouveau paquet `@fontsource-variable/*` → installation à décider.
 
 🔶 **Décision humaine** : couleurs et police (logo du client, goûts du client).
 

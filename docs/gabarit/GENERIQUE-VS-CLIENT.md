@@ -72,10 +72,13 @@ Un conflit de clé feuille entre deux fichiers fait échouer le build. Détail p
 
 | Fichier | Statut | Ce qu'il faut faire |
 | :-- | :-- | :-- |
-| `src/styles/global.css` — bloc `@theme` (couleurs, polices, graisse, largeur des titres, rayons) | **Client** (valeurs) / Générique (noms) | Changer les **valeurs** des tokens, jamais leurs **noms** (les composants les utilisent). Recontrôler chaque contraste AA après changement (notamment `appel` / `appel-texte`, `texte` / `fond`, `lien`, `focus`, `erreur`). |
+| `src/content/client.json` — clé `theme` (`id`, `surcharges?`) | **Client** | Choix de la palette parmi les presets de `themes.json` ; `surcharges` pour une couleur imposée (logo). Une couleur du client prime sur le preset. |
+| `src/content/themes.json` | Générique | Presets de palette (`cote-marine`, `alpes-electrique`, `terre-provence`, `ardoise-nord`, `foret-rurale`). Ajouter un preset sans changer les noms de jetons ; contrastes contrôlés par `npm run controle` (≥ 4,5:1 texte, ≥ 3:1 éléments graphiques). |
+| `src/lib/theme.ts`, `src/pages/favicon.svg.ts`, injection dans `Layout.astro` | Générique | Ne pas toucher : injectent les jetons en variables CSS et colorent le favicon. |
+| `src/styles/global.css` — bloc `@theme` (couleurs, polices, graisse, largeur des titres, rayons) | Générique (noms) / valeurs de repli = `cote-marine` | Les couleurs viennent du thème actif. Ne changer les valeurs de couleur que pour modifier `cote-marine` **et** son preset (le contrôle vérifie l'égalité). Polices, graisse, rayons : à adapter ici. |
 | `src/styles/global.css` — utilitaire `fond-nuit`, `@layer base` | Générique | Ne pas toucher. |
 | `@import` des polices dans `global.css` + paquets `@fontsource-variable/*` | À vérifier | Si la charte du client change de police : nouveau paquet (installation = décision humaine) et nouvelles valeurs de `--font-titre` / `--font-texte`. |
-| `public/favicon.svg` | **Client** | Reprend les couleurs **en dur** et un pictogramme « goutte ». À redessiner avec le logo ou les couleurs du client. |
+| `src/pages/favicon.svg.ts` | **Client** (pictogramme) | Couleurs issues du thème actif ; pictogramme « goutte » à redessiner si le client a un logo. |
 | `public/images/photos/*.jpg` (`accueil-hero`, `accueil-plomberie`, `accueil-chauffage`, `entreprise-hero`, `entreprise-fondateur`, `plomberie-hero`, `chauffage-hero`) | **Client** | Aucun fichier n'est versionné aujourd'hui (emplacements gris « Photo à venir »). Déposer les **vraies photos du client**, droits vérifiés, et réécrire chaque `alt` correspondant dans `site.json`. |
 | `public/images/realisations/*.jpg` | **Client** | Idem : photos réelles des chantiers listés dans `realisations`. |
 | `public/images/og-image.jpg` (1200 × 630) | **Client** | Absent pour l'instant (la balise `og:image` n'est émise que si le fichier existe). À créer aux couleurs du client. |
