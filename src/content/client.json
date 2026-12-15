@@ -1,7 +1,12 @@
 {
   "_avertissement": "Contenu entièrement fictif (démonstration d'un site d'électricien). Avis, chiffres et certifications à remplacer par des données réelles et vérifiables avant toute utilisation pour un vrai client.",
   "theme": {
-    "id": "alpes-electrique"
+    "id": "alpes-electrique",
+    "surcharges": {
+      "appel": "#ffc21a",
+      "appel-survol": "#ffcf4d",
+      "focus-sur-nuit": "#ffc21a"
+    }
   },
   "entreprise": {
     "nom": "VoltAlpes Lyon",
@@ -324,6 +329,11 @@
       "titre": "Nos savoir-faire",
       "intro": "Deux domaines complémentaires, une même exigence : des installations sûres, conformes et posées dans les règles de l'art.",
       "lienVoir": "Découvrir nos services",
+      "cartes": [
+        "tableau-electrique",
+        "borne-de-recharge",
+        "domotique"
+      ],
       "photos": {
         "electricite": {
           "src": "/images/photos/accueil-electricite.jpg",
@@ -336,7 +346,7 @@
       }
     },
     "arguments": {
-      "titre": "Pourquoi choisir {nomCourt} ?",
+      "titre": "Ce qui vous rassure",
       "intro": "Des engagements concrets, tenus sur chaque chantier, du simple dépannage à la rénovation complète."
     },
     "chiffres": {
@@ -783,7 +793,7 @@
         {
           "titre": "Crédits",
           "liste": [
-            "Polices de caractères : Archivo et Inter, sous licence SIL Open Font License, hébergées sur ce site ;",
+            "Polices de caractères : Archivo, Inter et Manrope, sous licence SIL Open Font License, hébergées sur ce site ;",
             "Plan d'accès : données © les contributeurs OpenStreetMap, sous licence ODbL ;",
             "Photographies : [À compléter : auteur ou banque d'images]."
           ]

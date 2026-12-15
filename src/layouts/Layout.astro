@@ -43,7 +43,7 @@ const imagePartage = existsSync(join(process.cwd(), 'public', partage.image))
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-design={page === 'accueil' ? 'epure' : undefined}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,37 @@
+---
+/**
+ * Bandeau « Ce qui vous rassure » : mêmes arguments que site.arguments,
+ * chacun affiché seulement si les données dont il dépend sont publiées.
+ */
+import { donnees as site, filtrerParDependance } from '../../lib/site';
+import Icone from '../Icone.astro';
+
+const t = site.accueil.arguments;
+const items: { titre: string; texte: string; icone: string; dependDe?: string[] }[] = site.arguments;
+const visibles = filtrerParDependance(items);
+---
+
+{visibles.length > 0 && (
+<section aria-labelledby="arguments-titre" class="bg-surface py-14 lg:py-20">
+	<div class="mx-auto max-w-7xl px-4">
+		<div class="max-w-2xl">
+			<h2 id="arguments-titre" class="text-2xl sm:text-3xl">{t.titre}</h2>
+			<p class="mt-2 leading-relaxed">{t.intro}</p>
+		</div>
+
+		<ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{visibles.map((a) => (
+				<li class="flex gap-4 rounded-carte bg-fond p-5">
+					<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-lien">
+						<Icone nom={a.icone} class="size-5" />
+					</span>
+					<div>
+						<h3 class="text-base">{a.titre}</h3>
+						<p class="mt-1 text-sm leading-relaxed">{a.texte}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+)}

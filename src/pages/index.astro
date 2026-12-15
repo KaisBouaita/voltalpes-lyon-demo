@@ -1,21 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/sections/Hero.astro';
-import Services from '../components/accueil/Services.astro';
-import Arguments from '../components/sections/Arguments.astro';
+import HeroEpure from '../components/accueil/HeroEpure.astro';
+import ServicesCartes from '../components/accueil/ServicesCartes.astro';
+import Rassure from '../components/accueil/Rassure.astro';
 import Chiffres from '../components/accueil/Chiffres.astro';
 import Avis from '../components/sections/Avis.astro';
 import Zones from '../components/sections/Zones.astro';
-import CtaDevis from '../components/sections/CtaDevis.astro';
-import { donnees as site } from '../lib/site';
+import FormulaireRappel from '../components/sections/FormulaireRappel.astro';
 ---
 
 <Layout page="accueil" donneesStructurees>
-	<Hero photo={site.accueil.hero.photo} />
-	<Services />
-	<Arguments />
-	<Chiffres />
+	<HeroEpure />
+	<ServicesCartes />
+	<Rassure />
+	<Chiffres clair />
 	<Avis />
 	<Zones />
-	<CtaDevis />
+	<FormulaireRappel />
 </Layout>

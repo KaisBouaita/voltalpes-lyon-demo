@@ -7,3 +7,8 @@ Points à connaître (sans modification de code) :
 - Noms de photos : `accueil-plomberie`, `accueil-chauffage`, `plomberie-hero`, `chauffage-hero` renommés `accueil-electricite`, `accueil-bornes`, `electricite-hero`, `bornes-hero` (les chemins apparaissent dans le HTML ; garder les anciens noms aurait laissé « plomb »/« chauffage » dans `dist/`).
 - `README.md` et `CLAUDE.md` décrivent VoltAlpes ; `AGENTS.md` est générique (Astro) ; les autres documents de `docs/gabarit/` décrivent le gabarit (non publiés).
 - Pas de photos de réalisations (`public/images/realisations/`) : aplats « Photo à venir » sur `/realisations`, page présente en démo seulement.
+
+
+## Design « épuré clair » de l'accueil (branche design-epuree)
+
+Écart de moteur avec le gabarit : `accueil/HeroEpure`, `accueil/ServicesCartes`, `accueil/Rassure`, variante `clair` de `accueil/Chiffres`, `data-design` dans `Layout.astro` et bloc associé dans `global.css`, police Manrope. Cartes choisies par `accueil.services.cartes`, jaune par `theme.surcharges` (`client.json`). À reporter dans le gabarit avant une mise à jour du moteur.

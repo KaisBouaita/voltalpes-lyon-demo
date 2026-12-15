@@ -1,0 +1,62 @@
+---
+/**
+ * Cartes services de l'accueil (design « épuré clair »). Les prestations mises en avant
+ * sont choisies par slug dans accueil.services.cartes ; titres et textes viennent du preset métier.
+ */
+import { donnees as site, texteSelonDependance } from '../../lib/site';
+import Icone from '../Icone.astro';
+
+const { services, accueil } = site;
+const t = accueil.services;
+
+const prestations: {
+	slug: string;
+	titre: string;
+	description: string;
+	icone: string;
+	dependDe?: string[];
+	descriptionRepli?: string;
+	page: string;
+}[] = Object.values(services).flatMap((f) => f.items.map((item) => ({ ...item, page: f.slug })));
+
+const cartes = t.cartes.map((slug) => {
+	const p = prestations.find((x) => x.slug === slug);
+	if (!p) throw new Error(`accueil.services.cartes : prestation « ${slug} » introuvable`);
+	return p;
+});
+---
+
+<section aria-labelledby="services-titre" class="bg-fond pt-4 pb-14 lg:pb-20">
+	<div class="mx-auto max-w-7xl px-4">
+		<div class="max-w-2xl">
+			<h2 id="services-titre" class="text-2xl sm:text-3xl">{t.titre}</h2>
+			<p class="mt-2 leading-relaxed">{t.intro}</p>
+		</div>
+
+		<ul class="mt-8 grid gap-5 md:grid-cols-3 lg:gap-6">
+			{cartes.map((p) => (
+				<li class="relative flex flex-col rounded-carte border border-bordure/60 bg-fond p-6 shadow-lg shadow-nuit/5 transition-shadow hover:shadow-xl hover:shadow-nuit/10 lg:p-7">
+					<span class="flex size-12 items-center justify-center rounded-bouton bg-surface text-lien">
+						<Icone nom={p.icone} class="size-6" />
+					</span>
+					<h3 class="mt-5 text-lg">
+						<a href={`/${p.page}#${p.slug}`} class="after:absolute after:inset-0 after:rounded-carte">{p.titre}</a>
+					</h3>
+					<p class="mt-2 flex-1 leading-relaxed">{texteSelonDependance(p.description, p.dependDe, p.descriptionRepli)}</p>
+					<span aria-hidden="true" class="mt-4 text-lien"><Icone nom="arrow-right" class="size-5" /></span>
+				</li>
+			))}
+		</ul>
+
+		<ul class="mt-6 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
+			{Object.values(services).map((f) => (
+				<li>
+					<a href={`/${f.slug}`} class="inline-flex min-h-11 items-center gap-2 font-semibold text-lien underline-offset-4 hover:underline">
+						{f.titre}
+						<Icone nom="arrow-right" class="size-5" />
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

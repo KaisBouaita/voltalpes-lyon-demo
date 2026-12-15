@@ -2,6 +2,12 @@
 import site, { chiffresAffiches, SEUIL_CHIFFRES } from '../../lib/site';
 import { remplir } from '../../lib/jetons';
 
+interface Props {
+	/** Variante sur fond clair (accueil « épuré ») */
+	clair?: boolean;
+}
+
+const { clair = false } = Astro.props;
 const { accueil } = site;
 const chiffres = chiffresAffiches();
 // Grille adaptée au nombre de chiffres : jamais de case vide
@@ -16,15 +22,15 @@ const colonnes =
 ---
 
 {chiffres.length >= SEUIL_CHIFFRES && (
-<section aria-labelledby="chiffres-titre" class="fond-nuit py-8 lg:py-10">
+<section aria-labelledby="chiffres-titre" class:list={[clair ? 'bg-fond' : 'fond-nuit', 'py-8 lg:py-10']}>
 	<div class="mx-auto max-w-7xl px-4">
 		<h2 id="chiffres-titre" class="sr-only">{remplir(accueil.chiffres.titre)}</h2>
 		<dl class:list={['grid gap-6', colonnes]}>
 			{chiffres.map((c) => (
-				<div class="flex flex-col-reverse justify-end border-l border-sur-nuit/25 pl-4">
-					<dt class="mt-1 text-sm leading-snug text-sur-nuit/85">{c.libelle}</dt>
-					<dd class="font-titre text-3xl font-fort text-sur-nuit sm:text-4xl">
-						{c.valeur}<span class="text-xl text-sur-nuit/85 sm:text-2xl">{c.unite && (c.unite.startsWith('/') ? c.unite : ` ${c.unite}`)}</span>
+				<div class:list={['flex flex-col-reverse justify-end border-l pl-4', clair ? 'border-bordure' : 'border-sur-nuit/25']}>
+					<dt class:list={['mt-1 text-sm leading-snug', clair ? 'text-texte' : 'text-sur-nuit/85']}>{c.libelle}</dt>
+					<dd class:list={['font-titre text-3xl font-fort sm:text-4xl', clair ? 'text-nuit' : 'text-sur-nuit']}>
+						{c.valeur}<span class:list={['text-xl sm:text-2xl', clair ? 'text-texte-doux' : 'text-sur-nuit/85']}>{c.unite && (c.unite.startsWith('/') ? c.unite : ` ${c.unite}`)}</span>
 					</dd>
 				</div>
 			))}
