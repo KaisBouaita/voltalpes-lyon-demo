@@ -43,7 +43,7 @@ const reglesFiltre = categories
 	.join('');
 ---
 
-<section id="galerie" aria-labelledby="galerie-titre" class="bg-fond py-10 lg:py-14">
+<section id="galerie" aria-labelledby="galerie-titre" class="bg-fond pt-4 pb-14 lg:pb-20">
 	<style is:inline set:html={reglesFiltre}></style>
 	<div class="mx-auto max-w-7xl px-4">
 		<div class="max-w-2xl">
@@ -66,7 +66,7 @@ const reglesFiltre = categories
 						/>
 						<label
 							for={`filtre-${f.cle}`}
-							class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-bouton border border-bordure-champ bg-fond px-5 text-sm font-medium text-nuit transition-colors peer-checked:border-nuit peer-checked:bg-nuit peer-checked:text-sur-nuit peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lien hover:border-lien"
+							class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-puce border border-bordure-champ bg-fond px-5 text-sm font-medium text-nuit transition-colors peer-checked:border-nuit peer-checked:bg-nuit peer-checked:text-sur-nuit peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lien hover:border-lien"
 						>
 							{'icone' in f && <Icone nom={f.icone} class="size-4" />}
 							{f.label}
@@ -76,14 +76,14 @@ const reglesFiltre = categories
 			</div>
 		</fieldset>
 
-		<ul class="mt-6 grid gap-x-6 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+		<ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 			{items.map((item) => {
 				const cat = parCle[item.categorie];
 				return (
 					<li data-categorie={item.categorie}>
-						<article class="flex h-full flex-col">
-							{imagePresente(item.image) && <EmplacementImage src={item.image} alt={item.alt} class="rounded-carte" />}
-							<div class:list={['flex flex-1 flex-col', imagePresente(item.image) && 'pt-3']}>
+						<article class="flex h-full flex-col overflow-hidden rounded-carte border border-bordure/60 bg-fond shadow-lg shadow-nuit/5">
+							{imagePresente(item.image) && <EmplacementImage src={item.image} alt={item.alt} />}
+							<div class="flex flex-1 flex-col p-6">
 								{cat && (
 									<p class="inline-flex items-center gap-1.5 self-start text-sm font-semibold tracking-wide text-lien uppercase">
 										<Icone nom={cat.icone} class="size-4" />

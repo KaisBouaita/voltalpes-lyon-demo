@@ -1,0 +1,14 @@
+---
+/** Pastille d'icône du design « épuré clair » : fond `appel`, pictogramme en `appel-texte`. */
+import Icone from './Icone.astro';
+
+interface Props {
+	nom: string;
+}
+
+const { nom } = Astro.props;
+---
+
+<span class="flex size-13 shrink-0 items-center justify-center rounded-2xl bg-appel text-appel-texte sm:size-14">
+	<Icone nom={nom} trait={2} class="size-7" />
+</span>

@@ -6,9 +6,11 @@
 interface Props {
 	nom: string;
 	class?: string;
+	/** Épaisseur du trait */
+	trait?: number;
 }
 
-const { nom, class: classe = 'size-6' } = Astro.props;
+const { nom, class: classe = 'size-6', trait = 1.75 } = Astro.props;
 
 const traces: Record<string, string> = {
 	droplet: '<path d="M12 2.7c3.3 4 6 7.3 6 10.8a6 6 0 0 1-12 0c0-3.5 2.7-6.8 6-10.8Z"/>',
@@ -48,7 +50,7 @@ const contenu = traces[nom] ?? traces.sparkle;
 	viewBox="0 0 24 24"
 	fill="none"
 	stroke="currentColor"
-	stroke-width="1.75"
+	stroke-width={trait}
 	stroke-linecap="round"
 	stroke-linejoin="round"
 	aria-hidden="true"

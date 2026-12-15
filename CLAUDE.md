@@ -56,7 +56,7 @@ Le plan de `/contact` (`sections/Carte.astro`) est une image statique servie par
 - Coordonnées fictives : e-mails en `.example`, téléphones dans les plages réservées à la fiction (ARCEP).
 - Composants dans `src/components/`, un layout commun dans `src/layouts/`.
 - Styles en Tailwind uniquement ; couleurs (surchargées par le thème actif), polices et rayons via les tokens `@theme`, pas de valeurs hex en dur dans les pages. Tokens nommés par rôle (`fond`, `surface`, `texte`, `lien`, `appel`, `erreur`…), pas de couleurs Tailwind par défaut (`white`…).
-- Orange `appel` : boutons devis / appel / envoi uniquement, en fond avec `text-appel-texte` ; jamais en texte ni en icône sur fond clair.
+- Orange `appel` : boutons devis / appel / envoi, pastilles d’icônes (`Pastille.astro`) et numéros / ligne de la méthode (`sections/Etapes.astro`), en fond avec `text-appel-texte` ; jamais en texte ni en icône posée directement sur fond clair.
 - Bande sombre : utilitaire `fond-nuit` (et non `bg-nuit`) sur le conteneur, pour que le focus passe à l'orange.
 - Accessibilité : contrastes AA, `alt` sur toutes les images, un seul `h1` par page, navigation clavier.
 - SEO : `title` et `description` propres à chaque page (clé `seo` de `client.json`).

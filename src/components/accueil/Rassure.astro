@@ -4,7 +4,7 @@
  * chacun affiché seulement si les données dont il dépend sont publiées.
  */
 import { donnees as site, filtrerParDependance } from '../../lib/site';
-import Icone from '../Icone.astro';
+import Pastille from '../Pastille.astro';
 
 const t = site.accueil.arguments;
 const items: { titre: string; texte: string; icone: string; dependDe?: string[] }[] = site.arguments;
@@ -22,9 +22,7 @@ const visibles = filtrerParDependance(items);
 		<ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{visibles.map((a) => (
 				<li class="flex gap-4 rounded-carte bg-fond p-5">
-					<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-lien">
-						<Icone nom={a.icone} class="size-5" />
-					</span>
+					<Pastille nom={a.icone} />
 					<div>
 						<h3 class="text-base">{a.titre}</h3>
 						<p class="mt-1 text-sm leading-relaxed">{a.texte}</p>

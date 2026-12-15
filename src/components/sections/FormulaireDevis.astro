@@ -26,7 +26,7 @@ const { typesProjet } = site.devis;
 const delais = [...(urgencePubliee ? [site.devis.delaiUrgence] : []), ...site.devis.delais];
 ---
 
-<section id={id} aria-labelledby={`${id}-titre`} class="bg-fond py-10 lg:py-14">
+<section id={id} aria-labelledby={`${id}-titre`} class="bg-fond pt-4 pb-14 lg:pb-20">
 	<div class="mx-auto max-w-7xl px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
 		<div class="lg:sticky lg:top-36 lg:self-start">
 			<h2 id={`${id}-titre`} class="text-2xl sm:text-3xl">{t.titre}</h2>
@@ -37,7 +37,7 @@ const delais = [...(urgencePubliee ? [site.devis.delaiUrgence] : []), ...site.de
 		<form
 			action="https://api.web3forms.com/submit"
 			method="POST"
-			class="mt-6 grid gap-5 rounded-carte border border-bordure bg-surface p-5 sm:grid-cols-2 sm:p-8 lg:mt-0"
+			class="mt-8 grid gap-5 rounded-carte border border-bordure/60 bg-fond p-5 shadow-xl shadow-nuit/10 sm:grid-cols-2 sm:p-8 lg:mt-0"
 		>
 			<ChampsWeb3Forms sujet={t.sujetEmail} expediteur={t.expediteur} redirection="/devis/merci" />
 

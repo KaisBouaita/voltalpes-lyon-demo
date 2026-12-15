@@ -5,6 +5,7 @@
  */
 import { donnees as site, texteSelonDependance } from '../../lib/site';
 import Icone from '../Icone.astro';
+import Pastille from '../Pastille.astro';
 
 const { services, accueil } = site;
 const t = accueil.services;
@@ -36,9 +37,7 @@ const cartes = t.cartes.map((slug) => {
 		<ul class="mt-8 grid gap-5 md:grid-cols-3 lg:gap-6">
 			{cartes.map((p) => (
 				<li class="relative flex flex-col rounded-carte border border-bordure/60 bg-fond p-6 shadow-lg shadow-nuit/5 transition-shadow hover:shadow-xl hover:shadow-nuit/10 lg:p-7">
-					<span class="flex size-12 items-center justify-center rounded-bouton bg-surface text-lien">
-						<Icone nom={p.icone} class="size-6" />
-					</span>
+					<div class="flex"><Pastille nom={p.icone} /></div>
 					<h3 class="mt-5 text-lg">
 						<a href={`/${p.page}#${p.slug}`} class="after:absolute after:inset-0 after:rounded-carte">{p.titre}</a>
 					</h3>

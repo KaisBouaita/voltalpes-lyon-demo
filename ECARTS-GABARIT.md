@@ -12,3 +12,5 @@ Points à connaître (sans modification de code) :
 ## Design « épuré clair » de l'accueil (branche design-epuree)
 
 Écart de moteur avec le gabarit : `accueil/HeroEpure`, `accueil/ServicesCartes`, `accueil/Rassure`, variante `clair` de `accueil/Chiffres`, `data-design` dans `Layout.astro` et bloc associé dans `global.css`, police Manrope. Cartes choisies par `accueil.services.cartes`, jaune par `theme.surcharges` (`client.json`). À reporter dans le gabarit avant une mise à jour du moteur.
+
+Le style est étendu à toutes les pages : `data-design="epure"` posé sans condition dans `Layout.astro`, nouveau composant `Pastille.astro`, prop `trait` de `Icone`, et restylage des composants de `sections/`. Dans le gabarit, prévoir de le rendre optionnel par donnée.

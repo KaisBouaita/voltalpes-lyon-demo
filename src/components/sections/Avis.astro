@@ -20,16 +20,16 @@ const dateLisible = (aaaaMm: string) => formatDate.format(new Date(`${aaaaMm}-01
 ---
 
 {avis.length >= SEUIL_AVIS && (
-<section aria-labelledby="avis-titre" class="border-t border-bordure py-10 lg:py-14">
+<section aria-labelledby="avis-titre" class="bg-fond py-14 lg:py-20">
 	<div class="mx-auto max-w-7xl px-4">
 		<div class="max-w-2xl">
 			<h2 id="avis-titre" class="text-2xl sm:text-3xl">{titre}</h2>
 			<p class="mt-2 leading-relaxed">{intro}</p>
 		</div>
 
-		<ul class="mt-6 grid gap-x-8 md:grid-cols-3">
+		<ul class="mt-8 grid gap-5 md:grid-cols-3 lg:gap-6">
 			{avis.map((a) => (
-				<li class="border-t border-bordure py-4">
+				<li class="rounded-carte border border-bordure/60 bg-fond p-6 shadow-lg shadow-nuit/5">
 					<figure class="flex h-full flex-col">
 						<p class="flex gap-0.5 text-nuit">
 							{Array.from({ length: 5 }, (_, i) => (

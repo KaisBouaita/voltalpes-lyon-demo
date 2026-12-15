@@ -49,7 +49,7 @@
   --radius-puce: 0.125rem;         /* étiquettes */
 }
 
-/* Design « épuré clair » (accueil) : police et formes ; les couleurs restent celles du thème actif. */
+/* Design « épuré clair » (toutes les pages) : police et formes ; les couleurs restent celles du thème actif. */
 html[data-design="epure"] {
   --font-titre: "Manrope Variable", system-ui, sans-serif;
   --font-texte: "Manrope Variable", system-ui, sans-serif;

@@ -17,7 +17,7 @@ const t = site.pages.entreprise;
 <Layout page="entreprise">
 	<Hero {...t.hero} accroche={remplir(texteSelonDependance(t.hero.accroche, t.hero.dependDe, t.hero.accrocheRepli))} />
 	<Histoire {...t.histoire} />
-	<Chiffres />
+	<Chiffres clair />
 	<Arguments {...t.valeurs} items={site.entreprise.valeurs} />
 	<Certifications {...t.certifications} />
 	<Zones {...t.zones} />

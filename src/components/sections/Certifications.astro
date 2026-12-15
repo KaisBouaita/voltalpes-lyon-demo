@@ -1,6 +1,7 @@
 ---
 import site, { certificationsPubliees } from '../../lib/site';
 import Icone from '../Icone.astro';
+import Pastille from '../Pastille.astro';
 
 interface Props {
 	titre: string;
@@ -14,17 +15,17 @@ const certifications = certificationsPubliees();
 ---
 
 {certifications.length > 0 && (
-<section aria-labelledby="certifications-titre" class="py-10 lg:py-14">
+<section aria-labelledby="certifications-titre" class="bg-fond pb-14 lg:pb-20">
 	<div class="mx-auto max-w-7xl px-4">
 		<div class="max-w-2xl">
 			<h2 id="certifications-titre" class="text-2xl sm:text-3xl">{titre}</h2>
 			<p class="mt-2 leading-relaxed">{intro}</p>
 		</div>
 
-		<ul class="mt-6 grid gap-x-10 border-t-2 border-nuit md:grid-cols-2">
+		<ul class="mt-8 grid gap-4 md:grid-cols-2">
 			{certifications.map((c) => (
-				<li class="flex gap-3 border-b border-bordure py-3">
-					<Icone nom="badge" class="mt-0.5 size-5 shrink-0 text-lien" />
+				<li class="flex gap-4 rounded-carte border border-bordure/60 bg-fond p-5 shadow-lg shadow-nuit/5">
+					<Pastille nom="badge" />
 					<div>
 						<h3 class="text-base">{c.nom}</h3>
 						{c.description && <p class="text-sm leading-relaxed">{c.description}</p>}
@@ -33,7 +34,7 @@ const certifications = certificationsPubliees();
 			))}
 		</ul>
 
-		<p class="mt-4 flex items-center gap-3 font-semibold text-nuit">
+		<p class="mt-5 flex items-center gap-3 rounded-carte bg-surface p-5 font-semibold text-nuit">
 			<Icone nom="shield" class="size-5 shrink-0 text-lien" />
 			{entreprise.assurances}
 		</p>
